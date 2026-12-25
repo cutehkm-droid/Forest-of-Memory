@@ -1,0 +1,425 @@
+/* ==========================================
+   MEMORY FOREST
+   16:9 게임 화면 전용 설정창
+   스크롤 없는 2열 레이아웃
+========================================== */
+
+/* 설정창 배경: 브라우저가 아닌 게임 화면 기준 */
+.mf-title > .mf-settings-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: rgba(0, 0, 0, 0.76);
+  backdrop-filter: none;
+
+  overflow: hidden !important;
+  z-index: 9999 !important;
+  box-sizing: border-box;
+}
+
+/* 설정창 본체 */
+.mf-title .mf-settings-overlay > .mf-settings-panel {
+  position: relative !important;
+
+  width: min(88%, 1100px) !important;
+  height: min(86%, 700px) !important;
+
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  max-width: none !important;
+  max-height: none !important;
+
+  flex: 0 0 auto !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  margin: 0 !important;
+  padding: 0 !important;
+
+  transform: none !important;
+  overflow: hidden !important;
+
+  color: #eee4e5;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(126, 24, 43, 0.18),
+      transparent 65%
+    ),
+    linear-gradient(145deg, #12090e, #070608 75%);
+
+  border: 1px solid #802d3b;
+  border-radius: 6px;
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.85),
+    0 0 20px rgba(130, 20, 40, 0.15);
+
+  font-family: "Noto Serif KR", "Batang", serif;
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   상단 제목
+========================================== */
+
+.mf-settings-header {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: clamp(9px, 1.5cqw, 20px)
+           clamp(14px, 2.2cqw, 28px);
+
+  border-bottom: 1px solid #54202b;
+}
+
+.mf-settings-kicker {
+  margin: 0 0 4px;
+
+  color: #b44a5b;
+  font-size: clamp(8px, 0.9cqw, 11px);
+  letter-spacing: 2px;
+}
+
+.mf-title .mf-settings-header h2 {
+  margin: 0 !important;
+
+  color: #f1e8e9;
+  font-size: clamp(19px, 2.5cqw, 32px) !important;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 4px;
+}
+
+.mf-settings-close {
+  flex-shrink: 0;
+
+  width: clamp(26px, 3cqw, 36px);
+  height: clamp(26px, 3cqw, 36px);
+
+  padding: 0 !important;
+
+  color: #d88794;
+  background: #1e0d13;
+
+  border: 1px solid #71303b;
+  border-radius: 4px;
+
+  font-size: 22px !important;
+  cursor: pointer;
+}
+
+/* ==========================================
+   본문: 왼쪽 사운드/게임, 오른쪽 조작
+========================================== */
+
+.mf-settings-body {
+  flex: 1 1 auto;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+
+  grid-template-rows: auto 1fr;
+
+  column-gap: clamp(14px, 3cqw, 40px);
+  row-gap: clamp(4px, 0.8cqw, 12px);
+
+  padding:
+    clamp(9px, 1.5cqw, 22px)
+    clamp(14px, 2.2cqw, 28px);
+
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+
+/* 왼쪽 위: 사운드 */
+.mf-settings-section:nth-child(1) {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* 왼쪽 아래: 게임 */
+.mf-settings-section:nth-child(2) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+/* 오른쪽: 조작 설정 */
+.mf-settings-section:nth-child(3) {
+  grid-column: 2;
+  grid-row: 1 / 3;
+
+  padding-left: clamp(10px, 1.5cqw, 22px);
+  border-left: 1px solid #3e1a23;
+}
+
+.mf-settings-section {
+  min-width: 0;
+
+  padding: 0;
+  border: none;
+}
+
+.mf-settings-section h3 {
+  margin: 0 0 clamp(6px, 1cqw, 13px);
+
+  color: #c55265;
+  font-size: clamp(12px, 1.5cqw, 17px);
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+/* ==========================================
+   사운드
+========================================== */
+
+.mf-settings-field {
+  margin-bottom: clamp(7px, 1.2cqw, 15px);
+}
+
+.mf-settings-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 4px;
+
+  color: #d4c7ca;
+  font-size: clamp(10px, 1.25cqw, 14px);
+}
+
+.mf-settings-field-head span {
+  color: #d45d70;
+  font-variant-numeric: tabular-nums;
+}
+
+.mf-settings-field input[type="range"] {
+  display: block;
+
+  width: 100%;
+  height: 14px;
+
+  margin: 0;
+  accent-color: #b63b50;
+  cursor: pointer;
+}
+
+/* ==========================================
+   게임 옵션
+========================================== */
+
+.mf-settings-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 8px;
+  min-height: clamp(26px, 3.5cqw, 42px);
+
+  color: #d4c7ca;
+  font-size: clamp(10px, 1.25cqw, 14px);
+}
+
+.mf-settings-toggle {
+  min-width: clamp(48px, 6cqw, 74px);
+  min-height: 25px !important;
+
+  padding: 4px 9px !important;
+
+  color: #99858b;
+  background: #1c1014;
+
+  border: 1px solid #493039;
+  border-radius: 4px;
+
+  font-size: clamp(10px, 1.1cqw, 13px) !important;
+  cursor: pointer;
+}
+
+.mf-settings-toggle.active {
+  color: #fff0f2;
+  background: #692333;
+  border-color: #b84459;
+}
+
+/* ==========================================
+   조작 설정
+========================================== */
+
+.mf-settings-controls {
+  display: grid;
+
+  grid-template-columns: 1fr;
+  gap: clamp(3px, 0.6cqw, 8px);
+}
+
+.mf-settings-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  min-width: 0;
+  min-height: clamp(25px, 3cqw, 36px);
+
+  gap: 6px;
+
+  color: #d4c7ca;
+  font-size: clamp(10px, 1.25cqw, 14px);
+}
+
+.mf-settings-control > span {
+  min-width: 0;
+}
+
+.mf-settings-key {
+  flex-shrink: 0;
+
+  min-width: clamp(53px, 7cqw, 88px);
+  min-height: 25px !important;
+
+  padding: 4px 7px !important;
+
+  color: #e5d6d9;
+  background: #1a0d12;
+
+  border: 1px solid #71303d;
+  border-radius: 4px;
+
+  font-size: clamp(9px, 1.1cqw, 12px) !important;
+  cursor: pointer;
+}
+
+.mf-settings-key:hover {
+  background: #30131d;
+  border-color: #c45366;
+}
+
+.mf-settings-key.listening {
+  color: #fff;
+  background: #642133;
+  border-color: #e15c73;
+}
+
+.mf-settings-help {
+  margin: clamp(6px, 1cqw, 12px) 0 0;
+
+  color: #967f85;
+  font-size: clamp(9px, 1.1cqw, 12px);
+  line-height: 1.4;
+}
+
+/* ==========================================
+   하단 버튼
+========================================== */
+
+.mf-settings-footer {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding:
+    clamp(7px, 1.2cqw, 15px)
+    clamp(14px, 2.2cqw, 28px);
+
+  border-top: 1px solid #54202b;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.mf-settings-reset,
+.mf-settings-done {
+  min-height: 28px !important;
+
+  padding: 6px 14px !important;
+
+  border-radius: 4px;
+
+  font-size: clamp(10px, 1.2cqw, 14px) !important;
+  letter-spacing: 1px;
+
+  cursor: pointer;
+}
+
+.mf-settings-reset {
+  color: #bca6ab;
+  background: #160d11;
+  border: 1px solid #58303a;
+}
+
+.mf-settings-done {
+  color: #fff;
+  background: #702538;
+  border: 1px solid #bb4c61;
+}
+
+.mf-settings-reset:hover {
+  background: #301720;
+}
+
+.mf-settings-done:hover {
+  background: #9b3048;
+}
+
+/* ==========================================
+   작은 게임 화면
+   조작 버튼만 2열로 바꿔 높이 확보
+========================================== */
+
+@container (max-width: 700px) {
+  .mf-settings-body {
+    column-gap: 10px;
+  }
+
+  .mf-settings-controls {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    gap: 3px 7px;
+  }
+
+  .mf-settings-control {
+    font-size: 9px;
+  }
+
+  .mf-settings-key {
+    min-width: 36px;
+    padding: 3px 4px !important;
+    font-size: 9px !important;
+  }
+
+  .mf-settings-help {
+    font-size: 9px;
+  }
+}
+
+/* 키보드 접근성 */
+.mf-settings-panel button:focus-visible,
+.mf-settings-panel input:focus-visible {
+  outline: 2px solid #ed6a7f;
+  outline-offset: 2px;
+}

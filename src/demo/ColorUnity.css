@@ -1,0 +1,55 @@
+/* MEMORY FOREST — 홀로그램 색상 통일 / App.css 마지막에 적용 */
+:root {
+  --mf-unified-text: #eee3ff;
+  --mf-unified-muted: #c1b0dc;
+  --mf-unified-line: #a88add75;
+  --mf-unified-card: linear-gradient(125deg,rgba(58,27,77,.66),rgba(34,24,65,.72),rgba(24,44,83,.58));
+  --mf-unified-button: linear-gradient(125deg,rgba(104,46,105,.48),rgba(64,43,117,.64),rgba(37,68,128,.50));
+}
+/* 이어하기: 기존 SaveMenu 클래스와 다양한 내부 카드 구조 대응 */
+#root .mf-title :is(.mf-save-panel,.save-menu,.save-panel,.save-menu-panel,.save-content,.save-container,.save-modal,.save-window,.save-dialog,.save-record-panel,.save-records-panel,.mf-load-panel,.mf-continue-panel) {
+  color:var(--mf-unified-text)!important;
+}
+#root .mf-title :is(.mf-save-panel,.save-menu,.save-panel,.save-menu-panel,.save-content,.save-container,.save-modal,.save-window,.save-dialog,.save-record-panel,.save-records-panel,.mf-load-panel,.mf-continue-panel) :where(*):not(button):not(svg):not(path) {
+  border-color:var(--mf-unified-line)!important;
+  color:var(--mf-unified-text)!important;
+}
+#root .mf-title :is(.mf-save-panel,.save-menu,.save-panel,.save-menu-panel,.save-content,.save-container,.save-modal,.save-window,.save-dialog,.save-record-panel,.save-records-panel,.mf-load-panel,.mf-continue-panel) :is(p,small,time,[class*="subtitle" i],[class*="footer" i],[class*="kicker" i],[class*="label" i],[class*="symbol" i],[class*="date" i],[class*="meta" i]) {
+  color:var(--mf-unified-muted)!important;
+}
+#root .mf-title :is(.mf-save-panel,.save-menu,.save-panel,.save-menu-panel,.save-content,.save-container,.save-modal,.save-window,.save-dialog,.save-record-panel,.save-records-panel,.mf-load-panel,.mf-continue-panel) :is(div,section,article,aside):is([class*="recent" i],[class*="latest" i],[class*="last" i],[class*="preview" i],[class*="summary" i],[class*="card" i],[class*="record" i],[class*="memory" i],:has(> :is(h3,h4)),:has(> strong):has(> p)) {
+  background:var(--mf-unified-card)!important;
+  border-color:#ad8ce6!important;
+  border-left-color:#ad8ce6!important;
+  box-shadow:inset 0 0 18px #9973e518!important;
+}
+#root .mf-title :is(.mf-save-panel,.save-menu,.save-panel,.save-menu-panel,.save-content,.save-container,.save-modal,.save-window,.save-dialog,.save-record-panel,.save-records-panel,.mf-load-panel,.mf-continue-panel)::before,
+#root .mf-title :is(.mf-save-panel,.save-menu,.save-panel,.save-menu-panel,.save-content,.save-container,.save-modal,.save-window,.save-dialog,.save-record-panel,.save-records-panel,.mf-load-panel,.mf-continue-panel)::after {
+  border-color:var(--mf-unified-line)!important;
+}
+/* 퀘스트 기록 — 실제 DemoGame.jsx 클래스 */
+#root .demo-quest-journal {
+  color:var(--mf-unified-text)!important;
+  background:var(--mf-holo-glass)!important;
+  border:1px solid #a88add!important;
+  border-top-color:#d390d5!important;
+  border-right-color:#8298fa!important;
+  box-shadow:var(--mf-holo-glow)!important;
+  backdrop-filter:blur(10px);
+}
+#root .demo-quest-journal :is(h3,strong) {color:var(--mf-unified-text)!important;}
+#root .demo-quest-journal :is(small,p,.demo-quest-journal-count) {color:var(--mf-unified-muted)!important;}
+#root .demo-quest-journal :is(li,ul,.demo-quest-journal-header,.demo-quest-journal-count) {border-color:var(--mf-unified-line)!important;}
+#root .demo-quest-journal li.is-done strong {color:#c1b0dc!important;}
+#root .demo-quest-journal li.is-done strong span {color:#b8b9ff!important;}
+#root .demo-quest-journal li.is-current strong span {color:#e4c5ff!important;}
+#root .demo-quest-journal li.is-current {background:rgba(125,93,202,.12)!important;}
+#root :is(.demo-quest-toggle,.demo-quest-journal button) {background:var(--mf-unified-button)!important;border-color:#a88add!important;color:var(--mf-unified-text)!important;}
+#root :is(.demo-quest-toggle,.demo-quest-journal button):hover {box-shadow:0 0 12px #ac85ff70!important;}
+/* 인벤토리: 붉은 내부 테두리와 이미지 배경 제거 */
+#root .demo-inventory-panel :is(.mf-inventory-heading,.mf-inventory-grid,.demo-inventory-items,.mf-inventory-detail,.mf-inventory-detail-image,.mf-inventory-icon-box,.mf-inventory-footer,.mf-inventory-left,.mf-inventory-tile,kbd) {border-color:var(--mf-unified-line)!important;}
+#root .demo-inventory-panel :is(.mf-inventory-grid,.mf-inventory-detail,.mf-inventory-detail-image,.mf-inventory-icon-box) {background:var(--mf-unified-card)!important;}
+#root .demo-inventory-panel :is(.demo-inventory-subtitle,.mf-inventory-list-title span,.mf-inventory-footer > span,.mf-inventory-detail-copy p,.mf-inventory-detail-copy > span,.mf-inventory-detail-empty small,kbd) {color:var(--mf-unified-muted)!important;}
+#root .demo-inventory-panel .mf-inventory-tile.is-active {border-color:#d9b7ff!important;box-shadow:0 0 10px #b68cff65!important;}
+/* 설정 및 저장 화면의 남은 붉은 텍스트와 구분선 */
+#root :is(.mf-settings-panel,.mf-save-panel) :is(.mf-settings-section h3,.mf-settings-field-head span,.mf-settings-help,.mf-save-hint,.mf-save-description,.mf-save-subtitle,.mf-save-slot-number,.mf-game-save-notice) {color:var(--mf-unified-muted)!important;}

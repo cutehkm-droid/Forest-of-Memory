@@ -1,0 +1,84 @@
+/* MEMORY FOREST — dialogue hologram, preserves existing layout and controls */
+#root .demo-dialogue {
+  box-sizing: border-box;
+  border: 2px solid transparent !important;
+  border-radius: 8px !important;
+  background: linear-gradient(120deg, rgba(36,16,48,.88), rgba(17,23,54,.88)) padding-box,
+              linear-gradient(120deg,#ff9cda,#e0c2ff 48%,#91b5ff) border-box !important;
+  background-clip: padding-box, border-box;
+  color: #eee3ff !important;
+  backdrop-filter: blur(9px);
+  box-shadow: -4px 0 16px #ed79bd38, 4px 0 16px #8298fa48, inset 0 0 16px #a88add20;
+  animation: mf-dialogue-glow 4s ease-in-out infinite !important;
+}
+#root .demo-dialogue .demo-dialogue-layout { min-width: 0; }
+#root .demo-dialogue .demo-dialogue-portrait {
+  border: 1px solid #a88add !important;
+  border-radius: 6px !important;
+  background: radial-gradient(ellipse at 50% 65%, #a88add30, #17102765 75%) !important;
+  box-shadow: inset 0 0 13px #a88add35, 0 0 9px #8298fa30 !important;
+}
+#root .demo-dialogue .demo-dialogue-content {
+  min-width: 0;
+  border-color: #a88add70 !important;
+  background: transparent !important;
+}
+#root .demo-dialogue .demo-dialogue-content p {
+  color: #eee3ff !important;
+  text-shadow: 0 0 7px #b99cff45 !important;
+  overflow-wrap: anywhere;
+}
+#root .demo-dialogue .demo-inspection-name {
+  color: #e4c5ff !important;
+  border-color: #a88add70 !important;
+  text-shadow: 0 0 9px #b68cff80 !important;
+}
+#root .demo-dialogue .demo-dialogue-content > span {
+  color: #c1b0dc !important;
+  text-shadow: 0 0 6px #8298fa50 !important;
+}
+/* A small glimmer travels across the upper edge, without covering text. */
+#root .demo-dialogue::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 1px 8px auto !important;
+  height: 3px !important;
+  border: 0 !important;
+  border-radius: 8px;
+  background: linear-gradient(90deg,transparent,#eee3ff 49%,#b7bfff 53%,transparent) no-repeat !important;
+  background-size: 42% 100% !important;
+  pointer-events: none !important;
+  box-shadow: 0 0 9px #c3aaff90;
+  animation: mf-dialogue-shimmer 3.8s ease-in-out infinite !important;
+}
+@keyframes mf-dialogue-glow {
+  0%,100% {box-shadow: 0 0 8px #d9b8ff90,-5px 0 25px #ed79bd80,5px 0 25px #8298fa90,inset 0 0 18px #a88add40;}
+  50% {box-shadow: 0 0 14px #e8d3ffcc,-6px 0 38px #ed79bdb0,6px 0 38px #8298fac0,inset 0 0 26px #a88add60;}
+}
+@keyframes mf-dialogue-shimmer {
+  0%,100% {background-position:0% 50%;opacity:.65;}
+  50% {background-position:100% 50%;opacity:1;}
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .demo-dialogue, #root .demo-dialogue::after {animation:none !important;}
+}
+
+/* Lower-edge travelling light and soft corner glints. */
+#root .demo-dialogue::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: auto 8px 1px !important;
+  height: 3px !important;
+  border: 0 !important;
+  pointer-events: none !important;
+  background: radial-gradient(ellipse at center, #fff 0%, #bfc8ff 25%, transparent 72%) no-repeat !important;
+  background-size: 42% 100% !important;
+  box-shadow: 0 0 8px #8298fa80;
+  animation: mf-dialogue-shimmer 3.8s ease-in-out infinite reverse !important;
+}
+#root .demo-dialogue .demo-dialogue-portrait {
+  box-shadow: inset 0 0 17px #a88add65, 0 0 13px #8298fa70 !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .demo-dialogue::before { animation: none !important; }
+}

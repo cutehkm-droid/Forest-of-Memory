@@ -1,0 +1,48 @@
+/* MEMORY FOREST — holographic inspection title */
+#root .demo-dialogue .demo-dialogue-content > .demo-inspection-name {
+  display: block !important;
+  position: relative;
+  box-sizing: border-box;
+  max-width: 100%;
+  width: fit-content;
+  margin: 0 0 8px;
+  padding: 5px 18px;
+  border: 1px solid transparent !important;
+  border-radius: 5px;
+  background: linear-gradient(110deg, rgba(65,29,80,.94), rgba(29,40,87,.94)) padding-box,
+    linear-gradient(110deg,#ff9cda,#f0d7ff,#91b5ff) border-box !important;
+  color: #fff1ff !important;
+  font-weight: 700;
+  letter-spacing: .06em;
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 5px #fff9, 0 0 12px #c29aff !important;
+  animation: mf-inspection-title-glow 3s ease-in-out infinite !important;
+}
+#root .demo-dialogue .demo-inspection-name::before,
+#root .demo-dialogue .demo-inspection-name::after {
+  content: '✦';
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  line-height: 1;
+  color: #f4e5ff;
+  pointer-events: none;
+  text-shadow: 0 0 6px #fff, 0 0 12px #b99cff;
+  animation: mf-inspection-star 3s ease-in-out infinite;
+}
+#root .demo-dialogue .demo-inspection-name::before { left: 5px; }
+#root .demo-dialogue .demo-inspection-name::after { right: 5px; animation-delay: -1.5s; }
+@keyframes mf-inspection-title-glow {
+  0%,100% { box-shadow: 0 0 6px #c29aff80, inset 0 0 8px #a88add30; }
+  50% { box-shadow: -3px 0 16px #ff9cdaaa, 3px 0 16px #91b5ffaa, inset 0 0 12px #e0c2ff55; }
+}
+@keyframes mf-inspection-star {
+  0%,100% { opacity: .6; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .demo-dialogue .demo-inspection-name,
+  #root .demo-dialogue .demo-inspection-name::before,
+  #root .demo-dialogue .demo-inspection-name::after { animation: none !important; }
+}

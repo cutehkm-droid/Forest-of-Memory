@@ -1,0 +1,36 @@
+/* 마지막 기억 — 불길한 검붉은 보라색 심리 공포 */
+.demo-finale-overlay { background: rgba(5,2,9,.88) !important; }
+.demo-finale-overlay .demo-finale-panel {
+  position: relative; isolation: isolate; box-sizing: border-box;
+  border: 1px solid #713044 !important; border-radius: 3px !important;
+  background: radial-gradient(ellipse at 50% 35%, #42132770, transparent 65%), linear-gradient(125deg,#170810,#100a1c 57%,#08050e) !important;
+  box-shadow: 0 0 42px #680e3266, inset 0 0 80px #030106 !important;
+  animation: none;
+}
+.demo-finale-panel::before {
+  content: ""; position: absolute; inset: 7px; pointer-events: none; z-index: -1;
+  border: 1px solid #63243d55; border-radius: 0;
+  background: linear-gradient(135deg,transparent 49%,#78334a66 50%,transparent 51%) top left / 65px 65px no-repeat,
+  linear-gradient(135deg,transparent 49%,#78334a66 50%,transparent 51%) bottom right / 65px 65px no-repeat,
+  repeating-linear-gradient(0deg,transparent 0 4px,#bc8da009 5px 6px);
+  mask: none; -webkit-mask: none; animation: none;
+}
+.demo-finale-panel::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(ellipse at center,#5d163b44,transparent 58%);
+  box-shadow: 0 0 42px #8c164966;
+  animation: mf-doom-shadow 6s ease-in-out infinite;
+}
+.demo-finale-overlay .demo-finale-panel h2 {
+  color: #ead2de !important; font-family: "Noto Serif KR", Batang, serif !important;
+  letter-spacing: .16em; text-shadow: 2px 2px 0 #610d28, -2px 0 0 #38204f, 0 0 19px #a9214b99 !important;
+  animation: mf-doom-title 6s ease-in-out infinite;
+}
+.demo-finale-panel h2::before,.demo-finale-panel h2::after { content: none !important; animation: none !important; }
+.demo-finale-overlay .demo-finale-eyebrow { color: #ab819e !important; text-shadow: 0 0 9px #6b2047; }
+.demo-finale-overlay .demo-finale-dialogue { color: #dfd1df !important; text-shadow: 0 2px 4px #000; }
+.demo-finale-overlay .demo-finale-panel button { color: #e3bacf !important; border: 1px solid #743049 !important; border-radius: 2px !important; background: linear-gradient(125deg,#35101c,#1c102d) !important; box-shadow: 0 0 13px #640e3555 !important; transition: box-shadow .3s, background .3s; }
+.demo-finale-overlay .demo-finale-panel button:hover:not(:disabled), .demo-finale-overlay .demo-finale-panel button:focus-visible { background: linear-gradient(125deg,#65162c,#39204e) !important; box-shadow: 0 0 24px #a1225266,inset 0 0 12px #8d294c44 !important; }
+@keyframes mf-doom-shadow { 0%,100% { opacity:.3; } 50% { opacity:.9; } }
+@keyframes mf-doom-title { 0%,100% { transform:translateX(0); } 47% { transform:translateX(-1px); } 53% { transform:translateX(1px); } }
+@media (prefers-reduced-motion: reduce) { .demo-finale-panel,.demo-finale-panel::before,.demo-finale-panel::after,.demo-finale-panel h2 { animation:none !important; } }

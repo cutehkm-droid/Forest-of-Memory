@@ -1,0 +1,83 @@
+
+/* 기억의 숲 - 프롤로그 */
+
+.mf-prologue-screen {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #020203;
+  color: #eee;
+
+  cursor: pointer;
+  user-select: none;
+
+  font-family: "Noto Serif KR", "Batang", serif;
+}
+
+.mf-prologue-content {
+  width: min(850px, 90vw);
+  text-align: center;
+}
+
+.mf-prologue-label {
+  margin-bottom: 65px;
+
+  color: #85404d;
+  font-size: 12px;
+  letter-spacing: 7px;
+}
+
+.mf-prologue-line {
+  min-height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #d8c9cc;
+
+  font-size: clamp(18px, 2.4vw, 30px);
+  line-height: 1.8;
+  letter-spacing: 2px;
+
+  opacity: 0;
+  transition: opacity 0.65s ease;
+}
+
+.mf-prologue-line.visible {
+  opacity: 1;
+}
+
+.mf-prologue-hint {
+  margin-top: 80px;
+
+  color: #6f6266;
+  font-size: 12px;
+  letter-spacing: 2px;
+
+  animation: mf-prologue-blink 2s infinite;
+}
+
+@keyframes mf-prologue-blink {
+  0%, 100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-prologue-line {
+    transition: none;
+  }
+
+  .mf-prologue-hint {
+    animation: none;
+  }
+}

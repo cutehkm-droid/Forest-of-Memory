@@ -1,0 +1,344 @@
+
+.mf-room-screen {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #030407;
+  color: #e6dce0;
+  display: flex;
+  flex-direction: column;
+  font-family: "Noto Serif KR", "Batang", serif;
+}
+
+.mf-room-header {
+  height: 54px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 30px;
+  background: #0a090e;
+  border-bottom: 1px solid #4b1d2a;
+  color: #ad6979;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.mf-room-viewport {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.mf-room-stage {
+  width: 960px;
+  height: 540px;
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      #141820 0%,
+      #12131b 32%,
+      #24212a 33%,
+      #16141b 100%
+    );
+  border: 2px solid #33222c;
+  box-shadow: 0 0 70px #000;
+}
+
+.mf-room-floor {
+  position: absolute;
+  inset: 33% 0 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 78px,
+      rgba(0, 0, 0, 0.13) 79px 81px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 65px,
+      rgba(0, 0, 0, 0.13) 66px 68px
+    );
+}
+
+.mf-room-object {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #c7aeb5;
+  font-size: 13px;
+  background: #32272d;
+  border: 2px solid #55404a;
+  box-shadow: 5px 7px 12px #0008;
+}
+
+.mf-object-desk {
+  background: #49372e;
+}
+
+.mf-object-drawer {
+  background: #30211e;
+}
+
+.mf-object-photo {
+  background: #4a4140;
+  border-color: #87756c;
+  font-size: 10px;
+}
+
+.mf-object-door {
+  background: #21191e;
+  border-color: #713345;
+}
+
+.mf-room-player {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  z-index: 5;
+}
+
+.mf-room-player-body {
+  position: absolute;
+  inset: 0;
+  border-radius: 45% 45% 35% 35%;
+  background: #b5b0c7;
+  border: 3px solid #393345;
+  box-shadow: 0 6px 12px #0009;
+}
+
+.mf-room-player-light {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(217, 215, 195, 0.13),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.mf-room-interaction {
+  position: absolute;
+  z-index: 10;
+  padding: 7px 11px;
+  color: #fff;
+  background: #451924;
+  border: 1px solid #a34155;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.mf-room-bottom {
+  flex-shrink: 0;
+  padding: 16px 30px 18px;
+  background: #09080c;
+  border-top: 1px solid #4b1d2a;
+}
+
+.mf-room-dialogue {
+  min-height: 52px;
+  padding: 12px 16px;
+  background: #130d13;
+  border: 1px solid #4d2834;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.mf-room-status {
+  display: flex;
+  gap: 20px;
+  margin-top: 12px;
+  color: #b78391;
+  font-size: 12px;
+}
+
+.mf-room-controls {
+  margin: 12px 0 0;
+  color: #776b72;
+  font-size: 12px;
+}
+
+@media (max-width: 1000px), (max-height: 800px) {
+  .mf-room-stage {
+    transform: scale(
+      min(1, calc((100vw - 30px) / 960))
+    );
+  }
+}
+/* ==========================================
+   MEMORY FOREST — INVENTORY
+========================================== */
+
+.mf-inventory-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(5px);
+}
+
+.mf-inventory-panel {
+  width: min(520px, 90vw);
+  padding: 32px;
+
+  background: linear-gradient(145deg, #19090e, #050406);
+
+  border: 1px solid #963249;
+  border-radius: 5px;
+
+  box-shadow:
+    0 0 40px rgba(160, 20, 45, 0.2),
+    0 20px 70px rgba(0, 0, 0, 0.9);
+
+  color: #eee0e3;
+}
+
+.mf-inventory-panel h2 {
+  margin: 0;
+  color: #d94b63;
+  text-align: center;
+  font-size: 30px;
+  letter-spacing: 5px;
+}
+
+.mf-inventory-subtitle {
+  margin: 12px 0 28px;
+  color: #a08089;
+  text-align: center;
+  font-size: 13px;
+}
+
+.mf-inventory-items {
+  min-height: 130px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.mf-inventory-item {
+  padding: 18px;
+  margin-bottom: 12px;
+
+  background: #1e1016;
+  border: 1px solid #743043;
+  border-left: 3px solid #c23e58;
+}
+
+.mf-inventory-item strong {
+  color: #e1a3b1;
+  font-size: 16px;
+}
+
+.mf-inventory-item p {
+  margin: 10px 0 0;
+  color: #bba9ae;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.mf-inventory-empty {
+  padding: 40px 0;
+  color: #967b84;
+  text-align: center;
+}
+
+.mf-inventory-close {
+  display: block;
+  width: 150px;
+  margin: 24px auto 0;
+  padding: 12px;
+
+  background: #702035;
+  border: 1px solid #bc405a;
+  border-radius: 4px;
+
+  color: white;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.mf-inventory-close:hover {
+  background: #a12e49;
+}
+/* =====================================
+   10단계 — 쯔꾸르풍 첫 번째 방
+===================================== */
+
+.mf-room-stage {
+  background-image:
+    linear-gradient(
+      rgba(0, 0, 0, 0.2),
+      rgba(0, 0, 0, 0.35)
+    ),
+    url("/assets/rooms/dream-room.png");
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+
+  image-rendering: pixelated;
+}
+
+.mf-room-floor {
+  pointer-events: none;
+}
+
+/* 배경 이미지와 오브젝트 겹침 조정 */
+
+.mf-room-object {
+  z-index: 2;
+}
+
+.mf-room-player {
+  z-index: 5;
+}
+
+.mf-room-interaction {
+  z-index: 10;
+}
+
+/* 조사할 수 있는 오브젝트 강조 */
+
+.mf-room-object:hover {
+  filter: brightness(1.15);
+}
+
+/* 캐릭터 움직임 */
+
+.mf-room-player-body {
+  image-rendering: pixelated;
+}
+
+/* 어두운 방 분위기 */
+
+.mf-room-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(
+    ellipse at center,
+    transparent 35%,
+    rgba(0, 0, 0, 0.48) 100%
+  );
+
+  pointer-events: none;
+  z-index: 6;
+}

@@ -1,0 +1,437 @@
+
+.mf-warning-screen {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+  background: #020203;
+  color: #eee1e3;
+  font-family: "Noto Serif KR", "Batang", serif;
+}
+
+.mf-warning-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(70, 5, 15, 0.11),
+    transparent 65%
+  );
+}
+
+.mf-warning-content {
+  position: relative;
+  width: min(90vw, 720px);
+  text-align: center;
+  animation: mf-warning-appear 1.8s ease-out both;
+}
+
+.mf-warning-symbol {
+  margin-bottom: 15px;
+  color: #9e2639;
+  font-size: 44px;
+  animation: mf-warning-pulse 4s ease-in-out infinite;
+}
+
+.mf-warning-en {
+  margin: 0 0 12px;
+  color: #a72b3f;
+  font-size: 13px;
+  letter-spacing: 10px;
+}
+
+.mf-warning-title {
+  margin: 0;
+  color: #cc3b50;
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 500;
+  letter-spacing: 10px;
+  text-shadow: 0 0 24px rgba(150, 20, 40, 0.3);
+}
+
+.mf-warning-line {
+  width: 160px;
+  height: 1px;
+  margin: 32px auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #8e2939,
+    transparent
+  );
+}
+
+.mf-warning-description {
+  color: #b8a9ac;
+  font-size: clamp(13px, 1.3vw, 18px);
+  line-height: 2.2;
+  letter-spacing: 1px;
+}
+
+.mf-warning-message {
+  margin: 35px 0;
+  color: #9f4551;
+  font-size: 15px;
+  line-height: 2;
+  letter-spacing: 2px;
+}
+
+.mf-warning-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.mf-warning-actions button {
+  min-width: 230px;
+  padding: 14px 24px;
+  font-size: 15px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.mf-warning-start {
+  background: #491522;
+  border: 1px solid #a0374a;
+  color: #f2e2e5;
+}
+
+.mf-warning-start:hover {
+  background: #792236;
+  box-shadow: 0 0 25px rgba(180, 30, 55, 0.25);
+}
+
+.mf-warning-back {
+  background: transparent;
+  border: 1px solid #35252a;
+  color: #8e8285;
+}
+
+.mf-warning-back:hover {
+  color: #eee1e3;
+  border-color: #77505a;
+}
+
+.mf-warning-footer {
+  margin-top: 55px;
+  color: #58464b;
+  font-size: 11px;
+  letter-spacing: 6px;
+}
+
+@keyframes mf-warning-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mf-warning-pulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-warning-content,
+  .mf-warning-symbol {
+    animation: none;
+  }
+}
+
+/* ====================================
+   기억의 숲 - 심약자 주의 경고 화면
+==================================== */
+
+.mf-warning-screen {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+  background: #020203;
+  color: #eee1e3;
+
+  font-family:
+    "Noto Serif KR",
+    "Batang",
+    serif;
+}
+
+.mf-warning-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse at center,
+    rgba(70, 5, 15, 0.11),
+    transparent 65%
+  );
+}
+
+.mf-warning-content {
+  position: relative;
+
+  width: min(90vw, 720px);
+  padding: 25px 15px;
+
+  text-align: center;
+
+  animation:
+    mf-warning-appear 1.8s ease-out both;
+}
+
+/* 경고 표시 */
+
+.mf-warning-symbol {
+  margin-bottom: 15px;
+
+  color: #9e2639;
+  font-size: 44px;
+
+  animation:
+    mf-warning-pulse 4s ease-in-out infinite;
+}
+
+.mf-warning-en {
+  margin: 0 0 12px;
+
+  color: #a72b3f;
+
+  font-size: 13px;
+  letter-spacing: 10px;
+}
+
+/* 심약자 주의 */
+
+.mf-warning-title {
+  margin: 0;
+
+  color: #cc3b50;
+
+  font-size: clamp(34px, 5vw, 64px);
+  font-weight: 500;
+  letter-spacing: 10px;
+
+  text-shadow:
+    0 0 24px rgba(150, 20, 40, 0.3);
+}
+
+/* 붉은 구분선 */
+
+.mf-warning-line {
+  width: 160px;
+  height: 1px;
+
+  margin: 32px auto;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #8e2939,
+    transparent
+  );
+}
+
+/* 경고 설명 */
+
+.mf-warning-description {
+  margin: 0;
+
+  color: #b8a9ac;
+
+  font-size: clamp(13px, 1.3vw, 18px);
+  line-height: 2.2;
+  letter-spacing: 1px;
+}
+
+/* 공포 분위기 문구 */
+
+.mf-warning-message {
+  margin: 35px 0;
+
+  color: #9f4551;
+
+  font-size: 15px;
+  line-height: 2;
+  letter-spacing: 2px;
+}
+
+/* 버튼 영역 */
+
+.mf-warning-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 14px;
+}
+
+.mf-warning-actions button {
+  min-width: 230px;
+
+  padding: 14px 24px;
+
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 3px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* 계속 진행 */
+
+.mf-warning-start {
+  background: #491522;
+  border: 1px solid #a0374a;
+  color: #f2e2e5;
+}
+
+.mf-warning-start:hover {
+  background: #792236;
+
+  box-shadow:
+    0 0 25px rgba(180, 30, 55, 0.25);
+}
+
+/* 타이틀로 돌아가기 */
+
+.mf-warning-back {
+  background: transparent;
+  border: 1px solid #35252a;
+  color: #8e8285;
+}
+
+.mf-warning-back:hover {
+  color: #eee1e3;
+  border-color: #77505a;
+}
+
+/* 하단 */
+
+.mf-warning-footer {
+  margin-top: 55px;
+
+  color: #58464b;
+
+  font-size: 11px;
+  letter-spacing: 6px;
+}
+
+/* 서서히 등장 */
+
+@keyframes mf-warning-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 경고 표시가 천천히 깜빡임 */
+
+@keyframes mf-warning-pulse {
+  0%, 100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 키보드 포커스 */
+
+.mf-warning-actions button:focus-visible {
+  outline: 2px solid #e25b70;
+  outline-offset: 4px;
+}
+
+/* 움직임 최소화 */
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-warning-content,
+  .mf-warning-symbol {
+    animation: none;
+  }
+}
+
+/* 경고 화면 → 게임 시작 페이드 */
+
+/* 검은 화면 레이어 */
+.mf-warning-fade {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 1.6s ease-in-out;
+}
+
+/* 계속 진행을 누르면 화면이 검게 변함 */
+.mf-warning-fade-active {
+  opacity: 1;
+}
+
+/* 경고 문구도 서서히 사라짐 */
+.mf-warning-leaving {
+  animation: mf-warning-disappear 1.5s ease-in forwards;
+}
+
+@keyframes mf-warning-disappear {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-warning-fade {
+    transition: none;
+  }
+
+  .mf-warning-leaving {
+    animation: none;
+    opacity: 0;
+  }
+}

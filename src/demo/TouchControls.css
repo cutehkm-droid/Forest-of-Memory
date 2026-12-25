@@ -1,0 +1,634 @@
+
+/* ==========================================
+   기억의 숲 — 보라빛 기억 크리스털 테마
+   아이패드 위치 고정 및 렌더링 최적화
+========================================== */
+
+.mf-touch-controls {
+  position: absolute !important;
+  inset: 0 !important;
+
+  width: 100%;
+  height: 100%;
+
+  z-index: 90;
+
+  pointer-events: none;
+  overflow: hidden;
+
+  user-select: none;
+  -webkit-user-select: none;
+
+  --touch-light: #e8caff;
+  --touch-purple: #ae75ff;
+  --touch-glow: #8e40ff;
+
+  --stick-size: 170px;
+  --button-size: 88px;
+}
+
+/* ==========================================
+   왼쪽 하단 조이스틱 위치 고정
+========================================== */
+
+.mf-touch-controls .mf-touch-left {
+  position: absolute !important;
+
+  top: auto !important;
+  right: auto !important;
+
+  left: 30px !important;
+  bottom: 28px !important;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  pointer-events: none;
+}
+
+/* 조이스틱 본체 */
+
+.mf-touch-controls .mf-touch-joystick {
+  position: relative;
+
+  width: var(--stick-size);
+  height: var(--stick-size);
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  border: 2px solid rgba(198, 153, 255, 0.85);
+
+  background: radial-gradient(
+    circle,
+    rgba(110, 55, 180, 0.35),
+    rgba(25, 10, 50, 0.8) 65%,
+    rgba(10, 5, 20, 0.9)
+  );
+
+  box-shadow:
+    0 0 12px #a86cff,
+    0 0 28px rgba(147, 65, 255, 0.45),
+    inset 0 0 24px rgba(178, 105, 255, 0.25);
+
+  pointer-events: auto;
+  touch-action: none;
+
+  -webkit-tap-highlight-color: transparent;
+
+  transition: none !important;
+}
+
+/* 기존 그룹 클래스가 없는 구조도 대응 */
+
+.mf-touch-controls
+.mf-touch-joystick:not(.mf-touch-left *) {
+  position: absolute !important;
+
+  top: auto !important;
+  right: auto !important;
+
+  left: 30px !important;
+  bottom: 48px !important;
+}
+
+/* ==========================================
+   회전하는 보라색 크리스털 테두리
+========================================== */
+
+.mf-touch-joystick::before {
+  content: "";
+
+  position: absolute;
+  inset: 7px;
+
+  border-radius: 50%;
+  border: 1px dashed rgba(210, 170, 255, 0.65);
+
+  pointer-events: none;
+
+  animation: mfPurpleRotate 18s linear infinite;
+}
+
+/* 별빛 효과 */
+
+.mf-touch-joystick::after {
+  content: "✦";
+
+  position: absolute;
+
+  top: 8px;
+  right: 15px;
+
+  color: #f3ddff;
+  font-size: 19px;
+
+  text-shadow:
+    0 0 6px #fff,
+    0 0 14px #b975ff,
+    0 0 25px #923cff;
+
+  pointer-events: none;
+
+  animation: mfPurpleSparkle 1.8s ease-in-out infinite;
+}
+
+/* ==========================================
+   조이스틱 방향 표시
+========================================== */
+
+.mf-touch-joystick > span {
+  position: absolute;
+
+  color: #dfc1ff;
+  font-size: 16px;
+
+  text-shadow:
+    0 0 7px #c28cff,
+    0 0 14px #9650ff;
+
+  pointer-events: none;
+}
+
+.mf-stick-up {
+  top: 10px;
+  left: 50%;
+
+  transform: translateX(-50%);
+}
+
+.mf-stick-down {
+  bottom: 10px;
+  left: 50%;
+
+  transform: translateX(-50%);
+}
+
+.mf-stick-left {
+  left: 10px;
+  top: 50%;
+
+  transform: translateY(-50%);
+}
+
+.mf-stick-right {
+  right: 10px;
+  top: 50%;
+
+  transform: translateY(-50%);
+}
+
+/* ==========================================
+   중앙 보라색 크리스털
+========================================== */
+
+.mf-touch-knob {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 42%;
+  height: 42%;
+
+  border-radius: 50%;
+  border: 1px solid #e7c6ff;
+
+  background: radial-gradient(
+    circle at 32% 24%,
+    #f9edff 0%,
+    #d1a2ff 15%,
+    #9862d8 38%,
+    #51258a 70%,
+    #210e3c 100%
+  );
+
+  box-shadow:
+    0 0 10px #d3aaff,
+    0 0 22px rgba(170, 90, 255, 0.85),
+    inset 0 0 12px rgba(243, 217, 255, 0.6);
+
+  pointer-events: none;
+
+  /* JSX의 이동 좌표 transform 유지 */
+  transition: none !important;
+}
+
+.mf-touch-joystick:active .mf-touch-knob {
+  filter: brightness(1.25);
+
+  box-shadow:
+    0 0 18px #e9caff,
+    0 0 30px #ae63ff,
+    inset 0 0 15px #e6bdff;
+}
+
+/* MOVE 글자 */
+
+.mf-touch-caption {
+  font-size: 12px;
+  letter-spacing: 5px;
+
+  color: #dcc0ff;
+
+  text-align: center;
+
+  text-shadow:
+    0 0 8px #b16bff,
+    0 0 18px #853cff;
+
+  pointer-events: none;
+}
+
+/* 그룹 바깥의 MOVE 글자 위치 보정 */
+
+.mf-touch-controls
+.mf-touch-caption:not(.mf-touch-left *) {
+  position: absolute;
+
+  left: 30px;
+  bottom: 22px;
+
+  width: var(--stick-size);
+}
+
+/* ==========================================
+   오른쪽 하단 버튼 그룹
+========================================== */
+
+.mf-touch-controls .mf-touch-right {
+  position: absolute !important;
+
+  top: auto !important;
+  left: auto !important;
+
+  right: 30px !important;
+  bottom: 30px !important;
+
+  display: grid;
+
+  grid-template-columns: 88px 104px;
+  grid-template-rows: 88px 104px;
+
+  gap: 12px;
+
+  align-items: center;
+  justify-items: center;
+
+  pointer-events: none;
+}
+
+/* ==========================================
+   공통 보라색 크리스털 버튼
+========================================== */
+
+.mf-touch-button,
+.mf-touch-menu {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  width: var(--button-size);
+  height: var(--button-size);
+
+  gap: 4px;
+
+  margin: 0;
+  padding: 0;
+
+  border-radius: 50%;
+  border: 1px solid rgba(198, 150, 255, 0.85);
+
+  background: radial-gradient(
+    circle at 35% 25%,
+    rgba(135, 75, 200, 0.85),
+    rgba(48, 20, 86, 0.92) 55%,
+    rgba(12, 5, 25, 0.95)
+  );
+
+  color: #f0dcff;
+
+  box-shadow:
+    0 0 12px rgba(165, 90, 255, 0.65),
+    0 0 22px rgba(123, 45, 230, 0.25),
+    inset 0 0 14px rgba(205, 150, 255, 0.2);
+
+  pointer-events: auto;
+  touch-action: none;
+
+  cursor: pointer;
+
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition: none !important;
+}
+
+/* ==========================================
+   버튼 반짝임
+========================================== */
+
+.mf-touch-button::before,
+.mf-touch-menu::before {
+  content: "✦";
+
+  position: absolute;
+
+  top: 7px;
+  right: 12px;
+
+  font-size: 11px;
+  color: #f5dfff;
+
+  text-shadow:
+    0 0 7px #fff,
+    0 0 15px #bd80ff;
+
+  pointer-events: none;
+
+  animation: mfPurpleSparkle 2.2s ease-in-out infinite;
+}
+
+.mf-touch-button strong,
+.mf-touch-menu strong {
+  font-size: 18px;
+  font-weight: 700;
+
+  text-shadow:
+    0 0 9px #d5a5ff,
+    0 0 18px #a45cff;
+}
+
+.mf-touch-button span,
+.mf-touch-menu span {
+  font-size: 12px;
+
+  letter-spacing: 1px;
+
+  color: #e3ccff;
+}
+
+/* ==========================================
+   가방 버튼 — 오른쪽 위 첫 번째
+========================================== */
+
+.mf-touch-inventory {
+  grid-column: 1;
+  grid-row: 1;
+
+  width: 88px;
+  height: 88px;
+}
+
+/* ==========================================
+   메뉴 버튼 — 오른쪽 위 두 번째
+========================================== */
+
+.mf-touch-menu {
+  grid-column: 2;
+  grid-row: 1;
+
+  top: auto;
+  right: auto;
+
+  width: 88px;
+  height: 88px;
+}
+
+/* ==========================================
+   달리기 — 오른쪽 아래 첫 번째
+========================================== */
+
+.mf-touch-run {
+  grid-column: 1;
+  grid-row: 2;
+
+  width: 88px;
+  height: 88px;
+}
+
+.mf-touch-run strong {
+  font-size: 13px;
+}
+
+/* ==========================================
+   조사 — 오른쪽 아래 두 번째
+========================================== */
+
+.mf-touch-interact {
+  grid-column: 2;
+  grid-row: 2;
+
+  width: 104px;
+  height: 104px;
+
+  border-color: #deb3ff;
+
+  box-shadow:
+    0 0 15px rgba(190, 110, 255, 0.85),
+    0 0 26px rgba(150, 65, 255, 0.35);
+}
+
+.mf-touch-interact strong {
+  font-size: 28px;
+}
+
+/* ==========================================
+   버튼 그룹이 없는 JSX 구조도 대응
+========================================== */
+
+.mf-touch-controls
+.mf-touch-inventory:not(.mf-touch-right *) {
+  position: absolute !important;
+
+  top: auto !important;
+  left: auto !important;
+
+  right: 146px !important;
+  bottom: 146px !important;
+}
+
+.mf-touch-controls
+.mf-touch-menu:not(.mf-touch-right *) {
+  position: absolute !important;
+
+  top: auto !important;
+  left: auto !important;
+
+  right: 38px !important;
+  bottom: 146px !important;
+}
+
+.mf-touch-controls
+.mf-touch-run:not(.mf-touch-right *) {
+  position: absolute !important;
+
+  top: auto !important;
+  left: auto !important;
+
+  right: 146px !important;
+  bottom: 38px !important;
+}
+
+.mf-touch-controls
+.mf-touch-interact:not(.mf-touch-right *) {
+  position: absolute !important;
+
+  top: auto !important;
+  left: auto !important;
+
+  right: 30px !important;
+  bottom: 30px !important;
+}
+
+/* ==========================================
+   터치할 때 즉시 발광
+========================================== */
+
+.mf-touch-button:active,
+.mf-touch-button.active,
+.mf-touch-button.is-active,
+.mf-touch-menu:active {
+  transform: scale(0.94);
+
+  background: radial-gradient(
+    circle at 35% 25%,
+    #e2b9ff,
+    #9c50ed 35%,
+    #4d1f86 75%,
+    #281044
+  );
+
+  color: #fff;
+
+  border-color: #f3dcff;
+
+  box-shadow:
+    0 0 12px #f1d4ff,
+    0 0 28px #c18aff,
+    0 0 38px rgba(152, 55, 255, 0.65),
+    inset 0 0 18px rgba(240, 210, 255, 0.5);
+
+  transition: none !important;
+}
+
+/* ==========================================
+   대화 진행 버튼
+========================================== */
+
+.mf-touch-dialogue-next {
+  min-width: 60px;
+  min-height: 60px;
+
+  margin-top: 14px;
+  margin-left: auto;
+
+  padding: 8px;
+
+  border: 0;
+  border-radius: 50%;
+
+  background: transparent;
+
+  color: #e2c1ff;
+
+  font-family: inherit;
+  font-size: 28px;
+
+  text-shadow:
+    0 0 8px #e4baff,
+    0 0 18px #a050ff;
+
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.mf-touch-dialogue-next:active {
+  color: #fff;
+
+  box-shadow: 0 0 20px #c58aff;
+}
+
+/* ==========================================
+   가벼운 보라색 반짝임 애니메이션
+========================================== */
+
+@keyframes mfPurpleRotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mfPurpleSparkle {
+  0%, 100% {
+    opacity: 0.3;
+
+    transform: scale(0.75);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform: scale(1.2);
+  }
+}
+
+/* ==========================================
+   아이패드 터치 환경 최적화
+========================================== */
+
+.mf-touch-device {
+  overflow: hidden;
+  overscroll-behavior: none;
+
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mf-touch-device input,
+.mf-touch-device textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* 기존 화면 전환 시 조작 버튼 지연 방지 */
+
+.mf-touch-controls,
+.mf-touch-left,
+.mf-touch-right,
+.mf-touch-knob {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* ==========================================
+   애니메이션 감소 설정 대응
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-touch-joystick,
+  .mf-touch-joystick::before,
+  .mf-touch-joystick::after,
+  .mf-touch-button::before,
+  .mf-touch-menu::before {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,59 @@
+
+.mf-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #000;
+  color: #e7dfe1;
+  cursor: pointer;
+
+  font-family: "Noto Serif KR", "Batang", serif;
+}
+
+.mf-intro-center {
+  width: min(800px, 90vw);
+  text-align: center;
+}
+
+.mf-intro-label {
+  margin-bottom: 60px;
+  color: #8f3344;
+  font-size: 14px;
+  letter-spacing: 6px;
+}
+
+.mf-intro-dialogue {
+  min-height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: clamp(19px, 2.5vw, 30px);
+  letter-spacing: 2px;
+  line-height: 1.8;
+
+  opacity: 1;
+  transition: opacity 0.5s ease;
+}
+
+.mf-intro-dialogue.is-fading {
+  opacity: 0;
+}
+
+.mf-intro-guide {
+  margin-top: 75px;
+  color: #6e6265;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-intro-dialogue {
+    transition: none;
+  }
+}

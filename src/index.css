@@ -1,0 +1,3617 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+
+  background: #000;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+/* =====================================================
+   공통
+===================================================== */
+
+.game-root {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #000;
+}
+
+.game-frame {
+  position: relative;
+
+  width: 1280px;
+  height: 720px;
+
+  max-width: 100vw;
+  max-height: 100vh;
+
+  overflow: hidden;
+
+  background: #050505;
+}
+
+.dark-button {
+  padding: 12px 28px;
+
+  border: 1px solid #444;
+
+  background: #111;
+
+  color: #ddd;
+
+  cursor: pointer;
+}
+
+.dark-button:hover {
+  background: #222;
+}
+
+/* =====================================================
+   메인 메뉴
+===================================================== */
+
+.main-menu {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #151a15,
+      #060706 50%,
+      #000 100%
+    );
+}
+
+.main-menu-content {
+  width: 500px;
+
+  text-align: center;
+}
+
+.main-menu-small {
+  color: #555;
+
+  font-size: 12px;
+
+  letter-spacing: 12px;
+}
+
+.main-menu-title {
+  margin:
+    15px
+    0
+    65px;
+
+  color: #ddd;
+
+  font-size: 62px;
+
+  letter-spacing: 12px;
+}
+
+.menu-button {
+  display: block;
+
+  width: 270px;
+
+  margin:
+    10px
+    auto;
+
+  padding:
+    14px;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.18
+    );
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.7
+    );
+
+  color: #bbb;
+
+  cursor: pointer;
+}
+
+.menu-button:hover:not(:disabled) {
+  color: #fff;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.08
+    );
+}
+
+.menu-button:disabled {
+  color: #333;
+
+  cursor: default;
+}
+
+.build-text {
+  margin-top: 55px;
+
+  color: #333;
+
+  font-size: 10px;
+
+  letter-spacing: 4px;
+}
+
+/* =====================================================
+   WARNING
+===================================================== */
+
+.warning-screen {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #000;
+
+  color: #ddd;
+}
+
+.warning-content {
+  width: 650px;
+
+  padding: 50px;
+
+  text-align: center;
+
+  animation:
+    warningFade
+    5s
+    forwards;
+}
+
+.warning-title {
+  margin-bottom: 35px;
+
+  color: #991515;
+
+  font-size: 48px;
+
+  font-weight: 900;
+
+  letter-spacing: 8px;
+}
+
+.warning-text {
+  font-size: 20px;
+
+  line-height: 1.8;
+}
+
+.warning-sub {
+  margin-top: 20px;
+
+  color: #666;
+
+  font-size: 14px;
+}
+
+@keyframes warningFade {
+  0% {
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* =====================================================
+   챕터 타이틀
+===================================================== */
+
+.chapter-title-screen {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #000;
+
+  color: #fff;
+
+  animation:
+    chapterFade
+    2.8s
+    forwards;
+}
+
+.chapter-main-title {
+  font-size: 52px;
+
+  letter-spacing: 13px;
+
+  animation:
+    titleShake
+    0.18s
+    infinite;
+}
+
+.chapter-sub-title {
+  margin-top: 18px;
+
+  color: #666;
+
+  font-size: 17px;
+
+  letter-spacing: 8px;
+}
+
+@keyframes chapterFade {
+  0% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes titleShake {
+  0% {
+    transform:
+      translate(0, 0);
+  }
+
+  25% {
+    transform:
+      translate(1px, 0);
+  }
+
+  50% {
+    transform:
+      translate(-1px, 1px);
+  }
+
+  75% {
+    transform:
+      translate(0, -1px);
+  }
+
+  100% {
+    transform:
+      translate(0, 0);
+  }
+}
+
+/* =====================================================
+   플레이어
+===================================================== */
+
+.player {
+  position: absolute;
+
+  z-index: 100;
+
+  width: 54px;
+  height: 82px;
+
+  pointer-events: none;
+}
+
+.player-body {
+  width: 54px;
+  height: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border:
+    2px solid
+    #ddd;
+
+  border-radius: 8px;
+
+  background: #d8d8d8;
+
+  color: #111;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+.player-moving
+.player-body {
+  animation:
+    playerWalk
+    0.18s
+    infinite
+    alternate;
+}
+
+@keyframes playerWalk {
+  from {
+    transform:
+      translateY(0);
+  }
+
+  to {
+    transform:
+      translateY(-4px);
+  }
+}
+
+/* =====================================================
+   숲
+===================================================== */
+
+.forest-map {
+  position: relative;
+
+  width: 1280px;
+  height: 720px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle,
+      #172019,
+      #080b09 55%,
+      #010201
+    );
+}
+
+.forest-map::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 80;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle,
+      transparent 35%,
+      rgba(
+        0,
+        0,
+        0,
+        0.8
+      )
+      100%
+    );
+}
+
+.forest-tree {
+  position: absolute;
+
+  z-index: 20;
+
+  border-radius:
+    45%
+    45%
+    15%
+    15%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #101510,
+      #273127,
+      #080b08
+    );
+}
+
+.enemy {
+  position: absolute;
+
+  z-index: 50;
+
+  width: 60px;
+  height: 90px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border:
+    1px solid
+    #421010;
+
+  border-radius:
+    50%
+    50%
+    15%
+    15%;
+
+  background:
+    linear-gradient(
+      #030303,
+      #1b0707
+    );
+
+  color: #7d1717;
+
+  font-size: 34px;
+}
+
+.forest-goal {
+  position: absolute;
+
+  right: 0;
+  top: 240px;
+
+  width: 70px;
+  height: 240px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.25
+    );
+
+  writing-mode:
+    vertical-rl;
+}
+
+.center-horror-text {
+  position: absolute;
+
+  left: 50%;
+  top: 80px;
+
+  z-index: 200;
+
+  transform:
+    translateX(-50%);
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.55
+    );
+
+  letter-spacing: 6px;
+}
+
+/* =====================================================
+   집
+===================================================== */
+
+.house-map {
+  position: relative;
+
+  width: 1280px;
+  height: 720px;
+
+  overflow: hidden;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #29231d 0,
+      #29231d 70px,
+      #231e19 71px,
+      #231e19 72px
+    );
+
+  border:
+    55px solid
+    #12100e;
+}
+
+.house-sofa,
+.house-table,
+.house-cabinet,
+.house-bed {
+  position: absolute;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #907865;
+}
+
+.house-sofa {
+  left: 85px;
+  top: 95px;
+
+  width: 260px;
+  height: 100px;
+
+  background: #44372e;
+}
+
+.house-table {
+  left: 395px;
+  top: 240px;
+
+  width: 250px;
+  height: 110px;
+
+  background: #593d29;
+}
+
+.house-cabinet {
+  left: 765px;
+  top: 45px;
+
+  width: 170px;
+  height: 90px;
+
+  background: #4a3322;
+}
+
+.house-bed {
+  left: 705px;
+  top: 435px;
+
+  width: 290px;
+  height: 115px;
+
+  background: #4b4945;
+}
+
+.house-photo {
+  position: absolute;
+
+  left: 445px;
+  top: 190px;
+
+  width: 60px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #181613;
+
+  color: #aaa;
+}
+
+.house-paper {
+  position: absolute;
+
+  left: 525px;
+  top: 250px;
+
+  width: 70px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #c8c2ac;
+
+  color: #333;
+}
+
+.house-door {
+  position: absolute;
+
+  left: 1035px;
+  top: 205px;
+
+  width: 75px;
+  height: 165px;
+}
+
+.house-door-closed {
+  background: #4b2e1e;
+
+  border:
+    4px solid
+    #25150c;
+}
+
+.house-door-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border:
+    2px dashed
+    rgba(
+      120,
+      220,
+      150,
+      0.35
+    );
+
+  color:
+    rgba(
+      120,
+      220,
+      150,
+      0.45
+    );
+}
+
+.pickup {
+  position: absolute;
+
+  z-index: 55;
+
+  width: 35px;
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: #e5d078;
+
+  background:
+    rgba(
+      200,
+      170,
+      50,
+      0.16
+    );
+
+  animation:
+    pickupFloat
+    0.8s
+    infinite
+    alternate;
+}
+
+.pickup-key {
+  left: 805px;
+  top: 155px;
+}
+
+.pickup-note {
+  left: 1065px;
+  top: 405px;
+}
+
+@keyframes pickupFloat {
+  from {
+    transform:
+      translateY(0);
+  }
+
+  to {
+    transform:
+      translateY(-4px);
+  }
+}
+
+/* =====================================================
+   CHAPTER MAP
+===================================================== */
+
+.chapter-map {
+  position: relative;
+
+  width: 1280px;
+  height: 720px;
+
+  overflow: hidden;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #17191a 0,
+      #17191a 79px,
+      #141617 80px,
+      #141617 81px
+    );
+}
+
+.chapter-map::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 80;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle,
+      transparent 40%,
+      rgba(
+        0,
+        0,
+        0,
+        0.55
+      )
+      100%
+    );
+}
+
+.chapter-map-header {
+  position: absolute;
+
+  left: 20px;
+  top: 20px;
+
+  z-index: 300;
+
+  padding:
+    10px
+    14px;
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.75
+    );
+
+  color: #aaa;
+}
+
+.chapter-map-header small {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #666;
+}
+
+.debug-object {
+  position: absolute;
+
+  z-index: 25;
+
+  border:
+    2px solid
+    #303538;
+
+  background: #252a2d;
+}
+
+.chapter-interaction,
+.chapter-pickup {
+  position: absolute;
+
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chapter-interaction {
+  border:
+    1px solid
+    rgba(
+      230,
+      220,
+      150,
+      0.45
+    );
+
+  background:
+    rgba(
+      180,
+      160,
+      80,
+      0.13
+    );
+
+  color: #d8ca86;
+}
+
+.chapter-pickup {
+  border:
+    1px solid
+    rgba(
+      220,
+      190,
+      70,
+      0.6
+    );
+
+  border-radius: 50%;
+
+  background:
+    rgba(
+      220,
+      190,
+      70,
+      0.16
+    );
+
+  color: #e7d37c;
+
+  animation:
+    pickupFloat
+    0.8s
+    infinite
+    alternate;
+}
+
+.chapter-door {
+  position: absolute;
+
+  z-index: 45;
+}
+
+.chapter-door-closed {
+  border:
+    4px solid
+    #23150d;
+
+  background: #4b2e1d;
+}
+
+.chapter-door-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border:
+    2px dashed
+    rgba(
+      120,
+      220,
+      150,
+      0.35
+    );
+
+  color:
+    rgba(
+      120,
+      220,
+      150,
+      0.4
+    );
+
+  font-size: 10px;
+}
+
+.debug-exit {
+  position: absolute;
+
+  z-index: 10;
+
+  border:
+    1px dashed
+    rgba(
+      80,
+      150,
+      255,
+      0.2
+    );
+
+  background:
+    rgba(
+      80,
+      150,
+      255,
+      0.04
+    );
+}
+
+/* =====================================================
+   인벤토리
+===================================================== */
+
+.inventory-panel {
+  position: absolute;
+
+  right: 20px;
+  top: 20px;
+
+  z-index: 400;
+
+  min-width: 180px;
+
+  padding: 14px;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.15
+    );
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.82
+    );
+
+  color: #ccc;
+}
+
+.inventory-title {
+  margin-bottom: 9px;
+
+  font-weight: 700;
+}
+
+.inventory-empty {
+  color: #555;
+}
+
+.inventory-item {
+  display: block;
+
+  width: 100%;
+
+  padding:
+    5px
+    4px;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #d8c88c;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.inventory-item:hover {
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.07
+    );
+}
+
+/* =====================================================
+   상호작용
+===================================================== */
+
+.interaction-hint {
+  position: absolute;
+
+  left: 50%;
+  bottom: 120px;
+
+  z-index: 600;
+
+  transform:
+    translateX(-50%);
+
+  padding:
+    8px
+    13px;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.15
+    );
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.88
+    );
+
+  color: #ddd;
+}
+
+.message-box {
+  position: absolute;
+
+  left: 50%;
+  bottom: 50px;
+
+  z-index: 650;
+
+  transform:
+    translateX(-50%);
+
+  min-width: 450px;
+
+  padding:
+    17px
+    25px;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.2
+    );
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.95
+    );
+
+  color: #eee;
+
+  text-align: center;
+}
+
+.control-help {
+  position: absolute;
+
+  left: 18px;
+  bottom: 18px;
+
+  z-index: 400;
+
+  padding:
+    8px
+    11px;
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.75
+    );
+
+  color: #777;
+
+  font-size: 12px;
+}
+
+/* =====================================================
+   대사
+===================================================== */
+
+.dialogue-box {
+  position: absolute;
+
+  left: 50%;
+  bottom: 35px;
+
+  z-index: 1000;
+
+  transform:
+    translateX(-50%);
+
+  width: 880px;
+
+  min-height: 150px;
+
+  padding:
+    22px
+    28px;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.23
+    );
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.97
+    );
+
+  color: #eee;
+
+  cursor: pointer;
+}
+
+.dialogue-name {
+  margin-bottom: 12px;
+
+  color: #aaa;
+
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+.dialogue-text {
+  min-height: 55px;
+
+  font-size: 18px;
+
+  line-height: 1.6;
+}
+
+.dialogue-next {
+  position: absolute;
+
+  right: 20px;
+  bottom: 15px;
+
+  color: #777;
+}
+
+/* =====================================================
+   아이템 상세
+===================================================== */
+
+.item-detail-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1500;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.75
+    );
+}
+
+.item-detail {
+  width: 430px;
+
+  padding: 30px;
+
+  border:
+    1px solid
+    #333;
+
+  background: #111;
+
+  color: #ddd;
+}
+
+.item-detail-name {
+  margin-bottom: 7px;
+
+  font-size: 24px;
+
+  font-weight: 700;
+}
+
+.item-detail-type {
+  margin-bottom: 20px;
+
+  color: #666;
+
+  font-size: 12px;
+}
+
+.item-detail-description {
+  margin-bottom: 28px;
+
+  line-height: 1.7;
+}
+
+/* =====================================================
+   PAUSE
+===================================================== */
+
+.pause-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 5000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.8
+    );
+}
+
+.pause-panel {
+  width: 330px;
+
+  padding: 35px;
+
+  border:
+    1px solid
+    #333;
+
+  background: #090909;
+
+  text-align: center;
+}
+
+.pause-title {
+  margin-bottom: 28px;
+
+  color: #aaa;
+
+  font-size: 28px;
+
+  letter-spacing: 9px;
+}
+
+.pause-button {
+  display: block;
+
+  width: 100%;
+
+  margin-top: 10px;
+
+  padding: 12px;
+
+  border:
+    1px solid
+    #333;
+
+  background: #111;
+
+  color: #bbb;
+
+  cursor: pointer;
+}
+
+.pause-button:hover {
+  background: #1d1d1d;
+}
+
+.pause-message {
+  margin-top: 18px;
+
+  color: #888;
+}
+
+/* =====================================================
+   GAME OVER
+===================================================== */
+
+.game-over-screen,
+.simple-screen,
+.fatal-screen {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #000;
+
+  color: #ddd;
+}
+
+.game-over-title {
+  margin-bottom: 35px;
+
+  color: #8c1515;
+
+  font-size: 58px;
+
+  letter-spacing: 12px;
+}
+
+.simple-small {
+  color: #555;
+
+  letter-spacing: 8px;
+}
+
+.simple-large {
+  margin-top: 8px;
+
+  font-size: 60px;
+
+  letter-spacing: 16px;
+}
+
+.simple-button {
+  margin-top: 45px;
+}
+
+.fatal-screen {
+  color: #f33;
+
+  font-size: 24px;
+}
+
+/* =====================================================
+   APP.JSX COMPATIBILITY PATCH
+   - 붙여넣은 코드(1).js의 실제 className과 맞춤
+   - 기존 스타일은 유지하고 누락된 클래스만 보완
+===================================================== */
+
+/* Main menu: App.jsx names */
+.menu-darkness {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.22) 55%, rgba(0,0,0,0.72) 100%);
+}
+
+.menu-content {
+  position: relative;
+  z-index: 2;
+  width: 500px;
+  text-align: center;
+}
+
+.game-title-small {
+  color: #555;
+  font-size: 12px;
+  letter-spacing: 12px;
+}
+
+.game-title {
+  margin: 15px 0 65px;
+  color: #ddd;
+  font-size: 62px;
+  letter-spacing: 12px;
+  font-weight: 700;
+}
+
+.menu-buttons {
+  width: 100%;
+}
+
+.menu-version {
+  margin-top: 55px;
+  color: #333;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+/* Chapter title: App.jsx names */
+.chapter-screen {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #fff;
+  animation: chapterFade 3s forwards;
+}
+
+.chapter-title {
+  font-size: 52px;
+  letter-spacing: 13px;
+  animation: titleShake 0.18s infinite;
+}
+
+.chapter-subtitle {
+  margin-top: 18px;
+  color: #666;
+  font-size: 17px;
+  letter-spacing: 8px;
+}
+
+/* Forest: App.jsx names */
+.danger-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 30%, rgba(90,0,0,0.55) 100%);
+}
+
+.forest-exit {
+  position: absolute;
+  right: 0;
+  top: 240px;
+  width: 70px;
+  height: 240px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.25);
+  writing-mode: vertical-rl;
+}
+
+.chase-message {
+  position: absolute;
+  left: 50%;
+  top: 80px;
+  z-index: 200;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 6px;
+}
+
+.controls {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 400;
+  padding: 8px 11px;
+  background: rgba(0,0,0,0.75);
+  color: #777;
+  font-size: 12px;
+}
+
+/* Game over: App.jsx names */
+.game-over {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #ddd;
+}
+
+.retry-button {
+  padding: 12px 28px;
+  border: 1px solid #444;
+  background: #111;
+  color: #ddd;
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  background: #222;
+}
+
+/* House walls used by App.jsx */
+.house-wall-top,
+.house-wall-bottom,
+.house-wall-left,
+.house-wall-right {
+  position: absolute;
+  z-index: 30;
+  background: #12100e;
+}
+
+.house-wall-top {
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 55px;
+}
+
+.house-wall-bottom {
+  left: 0;
+  bottom: 0;
+  width: 1280px;
+  height: 55px;
+}
+
+.house-wall-left {
+  left: 0;
+  top: 0;
+  width: 55px;
+  height: 720px;
+}
+
+.house-wall-right {
+  right: 0;
+  top: 0;
+  width: 55px;
+  height: 720px;
+}
+
+.photo-object,
+.paper-object {
+  position: absolute;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+.photo-object {
+  left: 40px;
+  top: -40px;
+  width: 55px;
+  height: 35px;
+  background: #181613;
+  color: #aaa;
+}
+
+.paper-object {
+  left: 120px;
+  top: 15px;
+  width: 70px;
+  height: 60px;
+  background: #c8c2ac;
+  color: #333;
+}
+
+.key-pickup,
+.note-pickup {
+  position: absolute;
+  z-index: 55;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #e5d078;
+  background: rgba(200,170,50,0.16);
+  animation: pickupFloat 0.8s infinite alternate;
+}
+
+.key-pickup {
+  left: 855px;
+  top: 205px;
+}
+
+.note-pickup {
+  left: 1120px;
+  top: 465px;
+}
+
+/* Inventory: App.jsx names */
+.inventory {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  z-index: 400;
+  min-width: 180px;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(0,0,0,0.82);
+  color: #ccc;
+}
+
+.inventory-item-button {
+  display: block;
+  width: 100%;
+  padding: 5px 4px;
+  border: 0;
+  background: transparent;
+  color: #d8c88c;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inventory-item-button:hover {
+  background: rgba(255,255,255,0.07);
+}
+
+/* Item detail: App.jsx names */
+.item-detail-box {
+  width: 430px;
+  padding: 30px;
+  border: 1px solid #333;
+  background: #111;
+  color: #ddd;
+}
+
+.item-detail-close {
+  padding: 12px 28px;
+  border: 1px solid #444;
+  background: #111;
+  color: #ddd;
+  cursor: pointer;
+}
+
+.item-detail-close:hover {
+  background: #222;
+}
+
+/* Prologue complete: App.jsx names */
+.prologue-complete-screen {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #ddd;
+}
+
+.prologue-complete-small {
+  color: #555;
+  letter-spacing: 8px;
+}
+
+.prologue-complete-title {
+  margin-top: 8px;
+  font-size: 60px;
+  letter-spacing: 16px;
+}
+
+.continue-button {
+  margin-top: 45px;
+  padding: 12px 28px;
+  border: 1px solid #444;
+  background: #111;
+  color: #ddd;
+  cursor: pointer;
+}
+
+.continue-button:hover {
+  background: #222;
+}
+
+/* Chapter map classes used by App.jsx */
+.chapter-map-number {
+  color: #aaa;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.chapter-map-location {
+  margin-top: 5px;
+  color: #666;
+  font-size: 11px;
+}
+
+.chapter-debug-object {
+  position: absolute;
+  z-index: 25;
+  border: 2px solid #303538;
+  background: #252a2d;
+  box-shadow: inset 0 0 25px rgba(0,0,0,0.7);
+}
+
+.chapter-objectives {
+  position: absolute;
+  left: 20px;
+  top: 105px;
+  z-index: 300;
+  width: 250px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,0.11);
+  background: rgba(0,0,0,0.72);
+  color: #999;
+}
+
+.chapter-objectives-title {
+  margin-bottom: 12px;
+  color: #bbb;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.chapter-objective {
+  margin-top: 7px;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.chapter-objective.completed {
+  color: #555;
+  text-decoration: line-through;
+}
+
+.chapter-objective-count {
+  margin-top: 13px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  color: #555;
+  font-size: 11px;
+  text-align: right;
+}
+
+/* Fatal fallback: App.jsx name */
+.fatal-error {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #f33;
+  font-size: 24px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow: hidden;
+
+  background: #000;
+
+  font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+/* =====================================================
+   공통
+===================================================== */
+
+.game-root {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #000;
+}
+
+.game-frame {
+  position: relative;
+
+  width: 1280px;
+  height: 720px;
+
+  max-width: 100vw;
+  max-height: 100vh;
+
+  overflow: hidden;
+
+  background: #050505;
+}
+
+.dark-button {
+  padding: 12px 28px;
+
+  border: 1px solid #444;
+
+  background: #111;
+
+  color: #ddd;
+
+  cursor: pointer;
+}
+
+.dark-button:hover {
+  background: #222;
+}
+
+/* =====================================================
+   메인 메뉴
+===================================================== */
+
+.main-menu {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    radial-gradient(
+      circle at center,
+      #151a15,
+      #060706 50%,
+      #000 100%
+    );
+}
+
+.main-menu-content {
+  width: 500px;
+
+  text-align: center;
+}
+
+.main-menu-small {
+  color: #555;
+
+  font-size: 12px;
+
+  letter-spacing: 12px;
+}
+
+.main-menu-title {
+  margin:
+    15px
+    0
+    65px;
+
+  color: #ddd;
+
+  font-size: 62px;
+
+  letter-spacing: 12px;
+}
+
+.menu-button {
+  display: block;
+
+  width: 270px;
+
+  margin:
+    10px
+    auto;
+
+  padding:
+    14px;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.18
+    );
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.7
+    );
+
+  color: #bbb;
+
+  cursor: pointer;
+}
+
+.menu-button:hover:not(:disabled) {
+  color: #fff;
+
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.08
+    );
+}
+
+.menu-button:disabled {
+  color: #333;
+
+  cursor: default;
+}
+
+.build-text {
+  margin-top: 55px;
+
+  color: #333;
+
+  font-size: 10px;
+
+  letter-spacing: 4px;
+}
+
+/* =====================================================
+   WARNING
+===================================================== */
+
+.warning-screen {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #000;
+
+  color: #ddd;
+}
+
+.warning-content {
+  width: 650px;
+
+  padding: 50px;
+
+  text-align: center;
+
+  animation:
+    warningFade
+    5s
+    forwards;
+}
+
+.warning-title {
+  margin-bottom: 35px;
+
+  color: #991515;
+
+  font-size: 48px;
+
+  font-weight: 900;
+
+  letter-spacing: 8px;
+}
+
+.warning-text {
+  font-size: 20px;
+
+  line-height: 1.8;
+}
+
+.warning-sub {
+  margin-top: 20px;
+
+  color: #666;
+
+  font-size: 14px;
+}
+
+@keyframes warningFade {
+  0% {
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* =====================================================
+   챕터 타이틀
+===================================================== */
+
+.chapter-title-screen {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #000;
+
+  color: #fff;
+
+  animation:
+    chapterFade
+    2.8s
+    forwards;
+}
+
+.chapter-main-title {
+  font-size: 52px;
+
+  letter-spacing: 13px;
+
+  animation:
+    titleShake
+    0.18s
+    infinite;
+}
+
+.chapter-sub-title {
+  margin-top: 18px;
+
+  color: #666;
+
+  font-size: 17px;
+
+  letter-spacing: 8px;
+}
+
+@keyframes chapterFade {
+  0% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes titleShake {
+  0% {
+    transform:
+      translate(0, 0);
+  }
+
+  25% {
+    transform:
+      translate(1px, 0);
+  }
+
+  50% {
+    transform:
+      translate(-1px, 1px);
+  }
+
+  75% {
+    transform:
+      translate(0, -1px);
+  }
+
+  100% {
+    transform:
+      translate(0, 0);
+  }
+}
+
+/* =====================================================
+   플레이어
+===================================================== */
+
+.player {
+  position: absolute;
+
+  z-index: 100;
+
+  width: 54px;
+  height: 82px;
+
+  pointer-events: none;
+}
+
+.player-body {
+  width: 54px;
+  height: 82px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border:
+    2px solid
+    #ddd;
+
+  border-radius: 8px;
+
+  background: #d8d8d8;
+
+  color: #111;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+.player-moving
+.player-body {
+  animation:
+    playerWalk
+    0.18s
+    infinite
+    alternate;
+}
+
+@keyframes playerWalk {
+  from {
+    transform:
+      translateY(0);
+  }
+
+  to {
+    transform:
+      translateY(-4px);
+  }
+}
+
+/* =====================================================
+   숲
+===================================================== */
+
+.forest-map {
+  position: relative;
+
+  width: 1280px;
+  height: 720px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      circle,
+      #172019,
+      #080b09 55%,
+      #010201
+    );
+}
+
+.forest-map::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 80;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle,
+      transparent 35%,
+      rgba(
+        0,
+        0,
+        0,
+        0.8
+      )
+      100%
+    );
+}
+
+.forest-tree {
+  position: absolute;
+
+  z-index: 20;
+
+  border-radius:
+    45%
+    45%
+    15%
+    15%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #101510,
+      #273127,
+      #080b08
+    );
+}
+
+.enemy {
+  position: absolute;
+
+  z-index: 50;
+
+  width: 60px;
+  height: 90px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border:
+    1px solid
+    #421010;
+
+  border-radius:
+    50%
+    50%
+    15%
+    15%;
+
+  background:
+    linear-gradient(
+      #030303,
+      #1b0707
+    );
+
+  color: #7d1717;
+
+  font-size: 34px;
+}
+
+.forest-goal {
+  position: absolute;
+
+  right: 0;
+  top: 240px;
+
+  width: 70px;
+  height: 240px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.25
+    );
+
+  writing-mode:
+    vertical-rl;
+}
+
+.center-horror-text {
+  position: absolute;
+
+  left: 50%;
+  top: 80px;
+
+  z-index: 200;
+
+  transform:
+    translateX(-50%);
+
+  color:
+    rgba(
+      255,
+      255,
+      255,
+      0.55
+    );
+
+  letter-spacing: 6px;
+}
+
+/* =====================================================
+   집
+===================================================== */
+
+.house-map {
+  position: relative;
+
+  width: 1280px;
+  height: 720px;
+
+  overflow: hidden;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #29231d 0,
+      #29231d 70px,
+      #231e19 71px,
+      #231e19 72px
+    );
+
+  border:
+    55px solid
+    #12100e;
+}
+
+.house-sofa,
+.house-table,
+.house-cabinet,
+.house-bed {
+  position: absolute;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #907865;
+}
+
+.house-sofa {
+  left: 85px;
+  top: 95px;
+
+  width: 260px;
+  height: 100px;
+
+  background: #44372e;
+}
+
+.house-table {
+  left: 395px;
+  top: 240px;
+
+  width: 250px;
+  height: 110px;
+
+  background: #593d29;
+}
+
+.house-cabinet {
+  left: 765px;
+  top: 45px;
+
+  width: 170px;
+  height: 90px;
+
+  background: #4a3322;
+}
+
+.house-bed {
+  left: 705px;
+  top: 435px;
+
+  width: 290px;
+  height: 115px;
+
+  background: #4b4945;
+}
+
+.house-photo {
+  position: absolute;
+
+  left: 445px;
+  top: 190px;
+
+  width: 60px;
+  height: 40px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #181613;
+
+  color: #aaa;
+}
+
+.house-paper {
+  position: absolute;
+
+  left: 525px;
+  top: 250px;
+
+  width: 70px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #c8c2ac;
+
+  color: #333;
+}
+
+.house-door {
+  position: absolute;
+
+  left: 1035px;
+  top: 205px;
+
+  width: 75px;
+  height: 165px;
+}
+
+.house-door-closed {
+  background: #4b2e1e;
+
+  border:
+    4px solid
+    #25150c;
+}
+
+.house-door-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border:
+    2px dashed
+    rgba(
+      120,
+      220,
+      150,
+      0.35
+    );
+
+  color:
+    rgba(
+      120,
+      220,
+      150,
+      0.45
+    );
+}
+
+.pickup {
+  position: absolute;
+
+  z-index: 55;
+
+  width: 35px;
+  height: 35px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  color: #e5d078;
+
+  background:
+    rgba(
+      200,
+      170,
+      50,
+      0.16
+    );
+
+  animation:
+    pickupFloat
+    0.8s
+    infinite
+    alternate;
+}
+
+.pickup-key {
+  left: 805px;
+  top: 155px;
+}
+
+.pickup-note {
+  left: 1065px;
+  top: 405px;
+}
+
+@keyframes pickupFloat {
+  from {
+    transform:
+      translateY(0);
+  }
+
+  to {
+    transform:
+      translateY(-4px);
+  }
+}
+
+/* =====================================================
+   CHAPTER MAP
+===================================================== */
+
+.chapter-map {
+  position: relative;
+
+  width: 1280px;
+  height: 720px;
+
+  overflow: hidden;
+
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #17191a 0,
+      #17191a 79px,
+      #141617 80px,
+      #141617 81px
+    );
+}
+
+.chapter-map::after {
+  content: "";
+
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 80;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle,
+      transparent 40%,
+      rgba(
+        0,
+        0,
+        0,
+        0.55
+      )
+      100%
+    );
+}
+
+.chapter-map-header {
+  position: absolute;
+
+  left: 20px;
+  top: 20px;
+
+  z-index: 300;
+
+  padding:
+    10px
+    14px;
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.75
+    );
+
+  color: #aaa;
+}
+
+.chapter-map-header small {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #666;
+}
+
+.debug-object {
+  position: absolute;
+
+  z-index: 25;
+
+  border:
+    2px solid
+    #303538;
+
+  background: #252a2d;
+}
+
+.chapter-interaction,
+.chapter-pickup {
+  position: absolute;
+
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chapter-interaction {
+  border:
+    1px solid
+    rgba(
+      230,
+      220,
+      150,
+      0.45
+    );
+
+  background:
+    rgba(
+      180,
+      160,
+      80,
+      0.13
+    );
+
+  color: #d8ca86;
+}
+
+.chapter-pickup {
+  border:
+    1px solid
+    rgba(
+      220,
+      190,
+      70,
+      0.6
+    );
+
+  border-radius: 50%;
+
+  background:
+    rgba(
+      220,
+      190,
+      70,
+      0.16
+    );
+
+  color: #e7d37c;
+
+  animation:
+    pickupFloat
+    0.8s
+    infinite
+    alternate;
+}
+
+.chapter-door {
+  position: absolute;
+
+  z-index: 45;
+}
+
+.chapter-door-closed {
+  border:
+    4px solid
+    #23150d;
+
+  background: #4b2e1d;
+}
+
+.chapter-door-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border:
+    2px dashed
+    rgba(
+      120,
+      220,
+      150,
+      0.35
+    );
+
+  color:
+    rgba(
+      120,
+      220,
+      150,
+      0.4
+    );
+
+  font-size: 10px;
+}
+
+.debug-exit {
+  position: absolute;
+
+  z-index: 10;
+
+  border:
+    1px dashed
+    rgba(
+      80,
+      150,
+      255,
+      0.2
+    );
+
+  background:
+    rgba(
+      80,
+      150,
+      255,
+      0.04
+    );
+}
+
+/* =====================================================
+   인벤토리
+===================================================== */
+
+.inventory-panel {
+  position: absolute;
+
+  right: 20px;
+  top: 20px;
+
+  z-index: 400;
+
+  min-width: 180px;
+
+  padding: 14px;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.15
+    );
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.82
+    );
+
+  color: #ccc;
+}
+
+.inventory-title {
+  margin-bottom: 9px;
+
+  font-weight: 700;
+}
+
+.inventory-empty {
+  color: #555;
+}
+
+.inventory-item {
+  display: block;
+
+  width: 100%;
+
+  padding:
+    5px
+    4px;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #d8c88c;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.inventory-item:hover {
+  background:
+    rgba(
+      255,
+      255,
+      255,
+      0.07
+    );
+}
+
+/* =====================================================
+   상호작용
+===================================================== */
+
+.interaction-hint {
+  position: absolute;
+
+  left: 50%;
+  bottom: 120px;
+
+  z-index: 600;
+
+  transform:
+    translateX(-50%);
+
+  padding:
+    8px
+    13px;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.15
+    );
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.88
+    );
+
+  color: #ddd;
+}
+
+.message-box {
+  position: absolute;
+
+  left: 50%;
+  bottom: 50px;
+
+  z-index: 650;
+
+  transform:
+    translateX(-50%);
+
+  min-width: 450px;
+
+  padding:
+    17px
+    25px;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.2
+    );
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.95
+    );
+
+  color: #eee;
+
+  text-align: center;
+}
+
+.control-help {
+  position: absolute;
+
+  left: 18px;
+  bottom: 18px;
+
+  z-index: 400;
+
+  padding:
+    8px
+    11px;
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.75
+    );
+
+  color: #777;
+
+  font-size: 12px;
+}
+
+/* =====================================================
+   대사
+===================================================== */
+
+.dialogue-box {
+  position: absolute;
+
+  left: 50%;
+  bottom: 35px;
+
+  z-index: 1000;
+
+  transform:
+    translateX(-50%);
+
+  width: 880px;
+
+  min-height: 150px;
+
+  padding:
+    22px
+    28px;
+
+  border:
+    1px solid
+    rgba(
+      255,
+      255,
+      255,
+      0.23
+    );
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.97
+    );
+
+  color: #eee;
+
+  cursor: pointer;
+}
+
+.dialogue-name {
+  margin-bottom: 12px;
+
+  color: #aaa;
+
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+.dialogue-text {
+  min-height: 55px;
+
+  font-size: 18px;
+
+  line-height: 1.6;
+}
+
+.dialogue-next {
+  position: absolute;
+
+  right: 20px;
+  bottom: 15px;
+
+  color: #777;
+}
+
+/* =====================================================
+   아이템 상세
+===================================================== */
+
+.item-detail-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 1500;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.75
+    );
+}
+
+.item-detail {
+  width: 430px;
+
+  padding: 30px;
+
+  border:
+    1px solid
+    #333;
+
+  background: #111;
+
+  color: #ddd;
+}
+
+.item-detail-name {
+  margin-bottom: 7px;
+
+  font-size: 24px;
+
+  font-weight: 700;
+}
+
+.item-detail-type {
+  margin-bottom: 20px;
+
+  color: #666;
+
+  font-size: 12px;
+}
+
+.item-detail-description {
+  margin-bottom: 28px;
+
+  line-height: 1.7;
+}
+
+/* =====================================================
+   PAUSE
+===================================================== */
+
+.pause-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 5000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background:
+    rgba(
+      0,
+      0,
+      0,
+      0.8
+    );
+}
+
+.pause-panel {
+  width: 330px;
+
+  padding: 35px;
+
+  border:
+    1px solid
+    #333;
+
+  background: #090909;
+
+  text-align: center;
+}
+
+.pause-title {
+  margin-bottom: 28px;
+
+  color: #aaa;
+
+  font-size: 28px;
+
+  letter-spacing: 9px;
+}
+
+.pause-button {
+  display: block;
+
+  width: 100%;
+
+  margin-top: 10px;
+
+  padding: 12px;
+
+  border:
+    1px solid
+    #333;
+
+  background: #111;
+
+  color: #bbb;
+
+  cursor: pointer;
+}
+
+.pause-button:hover {
+  background: #1d1d1d;
+}
+
+.pause-message {
+  margin-top: 18px;
+
+  color: #888;
+}
+
+/* =====================================================
+   GAME OVER
+===================================================== */
+
+.game-over-screen,
+.simple-screen,
+.fatal-screen {
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  background: #000;
+
+  color: #ddd;
+}
+
+.game-over-title {
+  margin-bottom: 35px;
+
+  color: #8c1515;
+
+  font-size: 58px;
+
+  letter-spacing: 12px;
+}
+
+.simple-small {
+  color: #555;
+
+  letter-spacing: 8px;
+}
+
+.simple-large {
+  margin-top: 8px;
+
+  font-size: 60px;
+
+  letter-spacing: 16px;
+}
+
+.simple-button {
+  margin-top: 45px;
+}
+
+.fatal-screen {
+  color: #f33;
+
+  font-size: 24px;
+}
+
+/* =====================================================
+   APP.JSX COMPATIBILITY PATCH
+   - 붙여넣은 코드(1).js의 실제 className과 맞춤
+   - 기존 스타일은 유지하고 누락된 클래스만 보완
+===================================================== */
+
+/* Main menu: App.jsx names */
+.menu-darkness {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.22) 55%, rgba(0,0,0,0.72) 100%);
+}
+
+.menu-content {
+  position: relative;
+  z-index: 2;
+  width: 500px;
+  text-align: center;
+}
+
+.game-title-small {
+  color: #555;
+  font-size: 12px;
+  letter-spacing: 12px;
+}
+
+.game-title {
+  margin: 15px 0 65px;
+  color: #ddd;
+  font-size: 62px;
+  letter-spacing: 12px;
+  font-weight: 700;
+}
+
+.menu-buttons {
+  width: 100%;
+}
+
+.menu-version {
+  margin-top: 55px;
+  color: #333;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+/* Chapter title: App.jsx names */
+.chapter-screen {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #fff;
+  animation: chapterFade 3s forwards;
+}
+
+.chapter-title {
+  font-size: 52px;
+  letter-spacing: 13px;
+  animation: titleShake 0.18s infinite;
+}
+
+.chapter-subtitle {
+  margin-top: 18px;
+  color: #666;
+  font-size: 17px;
+  letter-spacing: 8px;
+}
+
+/* Forest: App.jsx names */
+.danger-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 30%, rgba(90,0,0,0.55) 100%);
+}
+
+.forest-exit {
+  position: absolute;
+  right: 0;
+  top: 240px;
+  width: 70px;
+  height: 240px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.25);
+  writing-mode: vertical-rl;
+}
+
+.chase-message {
+  position: absolute;
+  left: 50%;
+  top: 80px;
+  z-index: 200;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 6px;
+}
+
+.controls {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 400;
+  padding: 8px 11px;
+  background: rgba(0,0,0,0.75);
+  color: #777;
+  font-size: 12px;
+}
+
+/* Game over: App.jsx names */
+.game-over {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #ddd;
+}
+
+.retry-button {
+  padding: 12px 28px;
+  border: 1px solid #444;
+  background: #111;
+  color: #ddd;
+  cursor: pointer;
+}
+
+.retry-button:hover {
+  background: #222;
+}
+
+/* House walls used by App.jsx */
+.house-wall-top,
+.house-wall-bottom,
+.house-wall-left,
+.house-wall-right {
+  position: absolute;
+  z-index: 30;
+  background: #12100e;
+}
+
+.house-wall-top {
+  left: 0;
+  top: 0;
+  width: 1280px;
+  height: 55px;
+}
+
+.house-wall-bottom {
+  left: 0;
+  bottom: 0;
+  width: 1280px;
+  height: 55px;
+}
+
+.house-wall-left {
+  left: 0;
+  top: 0;
+  width: 55px;
+  height: 720px;
+}
+
+.house-wall-right {
+  right: 0;
+  top: 0;
+  width: 55px;
+  height: 720px;
+}
+
+.photo-object,
+.paper-object {
+  position: absolute;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+}
+
+.photo-object {
+  left: 40px;
+  top: -40px;
+  width: 55px;
+  height: 35px;
+  background: #181613;
+  color: #aaa;
+}
+
+.paper-object {
+  left: 120px;
+  top: 15px;
+  width: 70px;
+  height: 60px;
+  background: #c8c2ac;
+  color: #333;
+}
+
+.key-pickup,
+.note-pickup {
+  position: absolute;
+  z-index: 55;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #e5d078;
+  background: rgba(200,170,50,0.16);
+  animation: pickupFloat 0.8s infinite alternate;
+}
+
+.key-pickup {
+  left: 855px;
+  top: 205px;
+}
+
+.note-pickup {
+  left: 1120px;
+  top: 465px;
+}
+
+/* Inventory: App.jsx names */
+.inventory {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  z-index: 400;
+  min-width: 180px;
+  padding: 14px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(0,0,0,0.82);
+  color: #ccc;
+}
+
+.inventory-item-button {
+  display: block;
+  width: 100%;
+  padding: 5px 4px;
+  border: 0;
+  background: transparent;
+  color: #d8c88c;
+  text-align: left;
+  cursor: pointer;
+}
+
+.inventory-item-button:hover {
+  background: rgba(255,255,255,0.07);
+}
+
+/* Item detail: App.jsx names */
+.item-detail-box {
+  width: 430px;
+  padding: 30px;
+  border: 1px solid #333;
+  background: #111;
+  color: #ddd;
+}
+
+.item-detail-close {
+  padding: 12px 28px;
+  border: 1px solid #444;
+  background: #111;
+  color: #ddd;
+  cursor: pointer;
+}
+
+.item-detail-close:hover {
+  background: #222;
+}
+
+/* Prologue complete: App.jsx names */
+.prologue-complete-screen {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #ddd;
+}
+
+.prologue-complete-small {
+  color: #555;
+  letter-spacing: 8px;
+}
+
+.prologue-complete-title {
+  margin-top: 8px;
+  font-size: 60px;
+  letter-spacing: 16px;
+}
+
+.continue-button {
+  margin-top: 45px;
+  padding: 12px 28px;
+  border: 1px solid #444;
+  background: #111;
+  color: #ddd;
+  cursor: pointer;
+}
+
+.continue-button:hover {
+  background: #222;
+}
+
+/* Chapter map classes used by App.jsx */
+.chapter-map-number {
+  color: #aaa;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.chapter-map-location {
+  margin-top: 5px;
+  color: #666;
+  font-size: 11px;
+}
+
+.chapter-debug-object {
+  position: absolute;
+  z-index: 25;
+  border: 2px solid #303538;
+  background: #252a2d;
+  box-shadow: inset 0 0 25px rgba(0,0,0,0.7);
+}
+
+.chapter-objectives {
+  position: absolute;
+  left: 20px;
+  top: 105px;
+  z-index: 300;
+  width: 250px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,0.11);
+  background: rgba(0,0,0,0.72);
+  color: #999;
+}
+
+.chapter-objectives-title {
+  margin-bottom: 12px;
+  color: #bbb;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.chapter-objective {
+  margin-top: 7px;
+  color: #888;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.chapter-objective.completed {
+  color: #555;
+  text-decoration: line-through;
+}
+
+.chapter-objective-count {
+  margin-top: 13px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  color: #555;
+  font-size: 11px;
+  text-align: right;
+}
+
+/* Fatal fallback: App.jsx name */
+.fatal-error {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  color: #f33;
+  font-size: 24px;
+}

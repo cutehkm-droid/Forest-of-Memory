@@ -1,0 +1,35 @@
+/* Stable positions: menus do not slide, zoom, flicker or reflow the world. */
+.demo-game-container :is(.demo-pause-overlay,.demo-inventory-overlay,.demo-puzzle-overlay,.demo-film-overlay,.demo-passage-overlay,.demo-finale-overlay,.mf-settings-overlay) {
+  padding: 0 !important;
+  backdrop-filter: none !important;
+  background: rgba(4,2,5,.88);
+}
+.demo-game-container :is(.demo-pause-panel,.demo-inventory-panel,.demo-puzzle-panel,.demo-film-screen,.demo-passage-panel,.demo-finale-panel,.mf-settings-panel) {
+  position: relative !important;
+  inset: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  animation: none !important;
+  transition: none !important;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.demo-game-container .demo-film-screen,
+.demo-game-container .demo-film-picture { animation: none !important; }
+.demo-game-container .demo-item-pickup-toast { animation: none !important; }
+.demo-game-container .demo-pause-panel {
+  background: linear-gradient(145deg,#180c12,#070507);
+  border: 1px solid #85283b;
+  color: #eee3e5;
+}
+.demo-game-container .demo-pause-panel h2 {color:#d34459;}
+.demo-game-container .demo-pause-save-row {background:#1c1016;border-color:#542331;}
+.demo-game-container .demo-dialogue {
+  height: 190px;
+  min-height: 190px;
+  max-height: 190px;
+  animation: none;
+  transition: none;
+}
+.demo-game-container .demo-dialogue p {overflow-y:auto;min-height:0;}
+.demo-game-container button:focus-visible {outline:2px solid #e56a87;outline-offset:3px;}

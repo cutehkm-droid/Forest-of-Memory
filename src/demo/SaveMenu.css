@@ -1,0 +1,878 @@
+/* ==========================================
+   MEMORY FOREST
+   SAVE MENU - 16:9 GAME UI
+
+   게임 화면 내부 표시
+   스크롤 없는 저장 기록창
+   검정 + 핏빛 빨강
+========================================== */
+
+/* ==========================================
+   1. 저장 기록창 배경
+========================================== */
+
+.mf-title > .mf-save-overlay {
+  position: absolute !important;
+
+  inset: 0 !important;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: none !important;
+  max-height: none !important;
+
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+
+  padding: 0 !important;
+  margin: 0 !important;
+
+  background: rgba(0, 0, 0, 0.82);
+
+  backdrop-filter: none;
+
+  overflow: hidden !important;
+
+  z-index: 9999 !important;
+
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   2. 저장 기록창 본체
+========================================== */
+
+.mf-title .mf-save-overlay > .mf-save-panel {
+  position: relative !important;
+
+  width: min(84%, 1000px) !important;
+  height: min(86%, 700px) !important;
+
+  min-width: 0 !important;
+  min-height: 0 !important;
+
+  max-width: none !important;
+  max-height: none !important;
+
+  flex: 0 0 auto !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+
+  padding:
+    clamp(10px, 2cqw, 26px)
+    clamp(14px, 2.5cqw, 34px) !important;
+
+  margin: 0 !important;
+
+  transform: none !important;
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(130, 10, 30, 0.18),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      #13080d,
+      #050406 80%
+    );
+
+  border: 1px solid #85283b;
+  border-radius: 6px;
+
+  box-shadow:
+    0 0 0 1px #000,
+    0 0 35px rgba(150, 15, 35, 0.15),
+    0 20px 60px rgba(0, 0, 0, 0.85);
+
+  color: #eee3e5;
+
+  overflow: hidden !important;
+
+  box-sizing: border-box;
+
+  font-family: "Noto Serif KR", "Batang", serif;
+
+  animation: mf-save-appear 0.35s ease both;
+}
+
+/* ==========================================
+   3. 상단 제목
+========================================== */
+
+.mf-save-header {
+  flex: 0 0 auto;
+
+  text-align: center;
+}
+
+.mf-save-subtitle {
+  margin: 0 0 5px;
+
+  color: #a94455;
+
+  font-size: clamp(8px, 0.9cqw, 11px);
+
+  letter-spacing: 3px;
+}
+
+.mf-title .mf-save-header h2 {
+  margin: 0 !important;
+
+  color: #d34459;
+
+  font-size: clamp(19px, 3cqw, 38px) !important;
+
+  font-weight: 500;
+
+  letter-spacing: 5px;
+
+  line-height: 1.2;
+
+  text-shadow:
+    0 0 15px rgba(180, 25, 50, 0.35);
+}
+
+.mf-save-description {
+  margin: 6px 0 0;
+
+  color: #99858b;
+
+  font-size: clamp(9px, 1.1cqw, 13px);
+
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   4. 붉은 구분선
+========================================== */
+
+.mf-save-divider {
+  flex: 0 0 auto;
+
+  width: 100%;
+  height: 1px;
+
+  margin: clamp(6px, 1.3cqw, 16px) 0;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #a32e44,
+    transparent
+  );
+}
+
+/* ==========================================
+   5. 저장 슬롯 목록
+========================================== */
+
+.mf-save-list {
+  flex: 1 1 auto;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: clamp(4px, 0.9cqw, 10px);
+
+  width: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding: 2px;
+
+  margin: 0;
+
+  overflow: hidden !important;
+
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   6. 저장 슬롯
+========================================== */
+
+.mf-save-slot {
+  flex: 1 1 0;
+
+  width: 100%;
+
+  min-width: 0;
+  min-height: 0 !important;
+
+  display: flex;
+  align-items: center;
+
+  gap: clamp(7px, 1.5cqw, 18px);
+
+  padding:
+    clamp(4px, 0.9cqw, 12px)
+    clamp(8px, 1.5cqw, 18px) !important;
+
+  background:
+    linear-gradient(
+      120deg,
+      rgba(70, 18, 30, 0.28),
+      rgba(12, 9, 13, 0.95)
+    );
+
+  border: 1px solid #48202b;
+  border-left: 3px solid #7d2639;
+
+  border-radius: 4px;
+
+  color: #e6d8dc;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  box-sizing: border-box;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+/* 마우스 올렸을 때 */
+
+.mf-save-slot:hover:not(:disabled) {
+  background:
+    linear-gradient(
+      120deg,
+      rgba(120, 25, 45, 0.38),
+      #160b10
+    );
+
+  border-color: #ad4055;
+
+  box-shadow:
+    0 0 15px rgba(160, 20, 45, 0.15);
+}
+
+/* 선택된 저장 슬롯 */
+
+.mf-save-slot.selected {
+  background:
+    linear-gradient(
+      120deg,
+      #451521,
+      #180b11
+    );
+
+  border-color: #c34359;
+  border-left-color: #e34b65;
+
+  box-shadow:
+    0 0 15px rgba(190, 30, 55, 0.2);
+}
+
+/* 빈 슬롯 */
+
+.mf-save-slot.empty {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   7. 슬롯 번호
+========================================== */
+
+.mf-save-slot-number {
+  flex-shrink: 0;
+
+  color: #bb5164;
+
+  font-size: clamp(9px, 1.1cqw, 13px);
+
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   8. 슬롯 내용
+========================================== */
+
+.mf-save-slot-content {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: clamp(2px, 0.5cqw, 6px);
+
+  overflow: hidden;
+}
+
+.mf-save-slot-content strong {
+  display: block;
+
+  color: #eee0e3;
+
+  font-size: clamp(10px, 1.3cqw, 15px);
+
+  font-weight: 500;
+
+  letter-spacing: 0.5px;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mf-save-slot-content small {
+  display: block;
+
+  color: #9c838a;
+
+  font-size: clamp(8px, 1cqw, 11px);
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 오른쪽 표시 */
+
+.mf-save-slot-mark {
+  flex-shrink: 0;
+
+  color: #b33a50;
+
+  font-size: clamp(12px, 1.5cqw, 17px);
+}
+
+/* ==========================================
+   9. 저장 기록이 없을 때
+========================================== */
+
+.mf-save-empty {
+  flex: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 0;
+
+  padding: 10px;
+
+  border: 1px dashed #4b2630;
+
+  color: #987a82;
+
+  text-align: center;
+
+  font-size: clamp(10px, 1.2cqw, 14px);
+
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   10. 안내 문구
+========================================== */
+
+.mf-save-hint {
+  flex: 0 0 auto;
+
+  margin: clamp(5px, 1cqw, 12px) 0;
+
+  color: #9b7982;
+
+  text-align: center;
+
+  font-size: clamp(9px, 1.1cqw, 12px);
+
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   11. 하단 버튼
+========================================== */
+
+.mf-save-footer {
+  flex: 0 0 auto;
+
+  display: flex;
+  justify-content: center;
+
+  gap: clamp(8px, 1.5cqw, 18px);
+}
+
+.mf-save-footer button {
+  min-width: clamp(80px, 12cqw, 150px);
+
+  min-height: 28px !important;
+
+  padding:
+    clamp(5px, 0.8cqw, 10px)
+    clamp(9px, 1.5cqw, 18px) !important;
+
+  border-radius: 4px;
+
+  font-family: inherit;
+
+  font-size: clamp(10px, 1.2cqw, 14px) !important;
+
+  letter-spacing: 1px;
+
+  cursor: pointer;
+}
+
+/* 닫기 */
+
+.mf-save-back {
+  background: #170e12;
+  color: #b8a4aa;
+
+  border: 1px solid #56303a;
+}
+
+.mf-save-back:hover {
+  background: #332029;
+  color: #fff;
+}
+
+/* 불러오기 */
+
+.mf-save-load {
+  background: #6d2033;
+  color: #fff0f2;
+
+  border: 1px solid #bb4057;
+}
+
+.mf-save-load:hover:not(:disabled) {
+  background: #a12c45;
+
+  box-shadow:
+    0 0 20px rgba(190, 35, 60, 0.25);
+}
+
+.mf-save-load:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ==========================================
+   12. 하단 영문
+========================================== */
+
+.mf-save-bottom-text {
+  flex: 0 0 auto;
+
+  margin: clamp(5px, 1cqw, 12px) 0 0;
+
+  color: #65434c;
+
+  text-align: center;
+
+  font-size: clamp(8px, 0.9cqw, 10px);
+
+  letter-spacing: 1px;
+}
+
+/* ==========================================
+   13. 등장 효과
+========================================== */
+
+@keyframes mf-save-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ==========================================
+   14. 키보드 접근성
+========================================== */
+
+.mf-save-panel button:focus-visible {
+  outline: 2px solid #e65b73;
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   15. 작은 게임 화면
+========================================== */
+
+@container (max-width: 700px) {
+  .mf-save-panel {
+    padding: 10px 14px !important;
+  }
+
+  .mf-save-divider {
+    margin: 6px 0;
+  }
+
+  .mf-save-list {
+    gap: 4px;
+  }
+
+  .mf-save-slot {
+    gap: 6px;
+    padding: 4px 8px !important;
+  }
+
+  .mf-save-hint {
+    margin: 5px 0;
+  }
+
+  .mf-save-bottom-text {
+    margin-top: 5px;
+  }
+}
+
+/* ==========================================
+   16. 애니메이션 최소화
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .mf-save-panel {
+    animation: none;
+  }
+
+  .mf-save-slot,
+  .mf-save-footer button {
+    transition: none;
+  }
+}
+/* ==========================================
+   MEMORY FOREST
+   저장 기록 페이지 이동
+========================================== */
+
+.mf-save-pagination {
+  flex: 0 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(10px, 2cqw, 24px);
+
+  margin: clamp(4px, 0.8cqw, 10px) 0;
+
+  color: #c8a6ae;
+
+  font-size: clamp(10px, 1.1cqw, 13px);
+}
+
+.mf-save-pagination button {
+  min-height: 25px;
+
+  padding: 5px 12px;
+
+  background: #1b0d12;
+  color: #d6b6be;
+
+  border: 1px solid #71303d;
+  border-radius: 4px;
+
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.mf-save-pagination button:hover:not(:disabled) {
+  background: #642133;
+  border-color: #c45366;
+}
+
+.mf-save-pagination button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.mf-save-pagination span {
+  min-width: 40px;
+  text-align: center;
+}
+
+/* 저장 슬롯 목록 스크롤 제거 */
+
+.mf-save-list {
+  overflow: hidden !important;
+}
+
+/* 슬롯 내부 글씨 정렬 */
+
+.mf-save-slot {
+  justify-content: space-between;
+}
+
+.mf-save-slot-content {
+  justify-content: center;
+}
+
+/* ===== MEMORY FOREST: 3 SPACIOUS SAVE SLOTS ===== */
+/* 마지막 선언으로 기존 작은 슬롯 규칙을 확실히 덮어씁니다. */
+.mf-title > .mf-save-overlay { display:flex !important; align-items:center !important; justify-content:center !important; }
+.mf-title .mf-save-overlay > .mf-save-panel {
+  width: 82% !important;
+  height: 78% !important;
+  max-width: 1000px !important;
+  max-height: 720px !important;
+  padding: 18px 28px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+.mf-save-header { flex: 0 0 auto !important; }
+.mf-save-subtitle { font-size: 11px !important; margin: 0 0 4px !important; }
+.mf-title .mf-save-header h2 { font-size: 29px !important; line-height: 1.2 !important; margin: 0 !important; }
+.mf-save-description { font-size: 12px !important; margin: 5px 0 0 !important; }
+.mf-save-divider { flex:0 0 auto !important; margin: 12px 0 !important; }
+.mf-save-list {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) !important;
+  grid-template-rows: repeat(3, minmax(0,1fr)) !important;
+  flex: 1 1 auto !important;
+  gap: 13px !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+.mf-save-list .mf-save-slot-row {
+  display: flex !important;
+  flex: initial !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+}
+.mf-save-list .mf-save-slot-row .mf-save-slot-main {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  width: auto !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  align-items: center !important;
+  padding: 10px 22px !important;
+  gap: 22px !important;
+  border-left: 4px solid #a33a50 !important;
+  opacity: 1 !important;
+}
+.mf-save-list .mf-save-slot-row.empty .mf-save-slot-main { opacity: .6 !important; }
+.mf-save-list .mf-save-slot-row.selected .mf-save-slot-main {
+  background: linear-gradient(110deg,#491623,#190b11) !important;
+  border-color: #d85c74 !important;
+  box-shadow: 0 0 15px rgba(192,44,74,.24) !important;
+}
+.mf-save-slot-number {
+  flex: 0 0 104px !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+}
+.mf-save-slot-content { display: flex !important; flex: 1 1 auto !important; gap: 8px !important; }
+.mf-save-slot-content strong { font-size: 19px !important; }
+.mf-save-slot-content small { font-size: 13px !important; }
+.mf-save-slot-mark { font-size: 21px !important; }
+.mf-save-trash {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 56px !important;
+  width: 56px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  border: 1px solid #753044 !important;
+  background: #1c0d14 !important;
+  color: #d96c81 !important;
+  cursor: pointer;
+}
+.mf-save-trash:disabled { opacity: .25 !important; cursor: not-allowed; }
+.mf-save-trash:hover:not(:disabled) { background: #6d2138 !important; color: #fff !important; }
+.mf-save-hint { flex: 0 0 auto !important; margin: 10px 0 !important; font-size: 12px !important; }
+.mf-save-footer { flex: 0 0 auto !important; }
+.mf-save-footer button { min-height: 37px !important; }
+.mf-save-bottom-text { flex: 0 0 auto !important; margin: 8px 0 0 !important; }
+.mf-save-confirm-overlay { position:absolute; inset:0; z-index:30; display:grid; place-items:center; background:rgba(0,0,0,.84); }
+.mf-save-confirm { width:min(88%,480px); padding:24px; text-align:center; background:#170b12; border:1px solid #a83b53; box-shadow:0 16px 50px #000; }
+.mf-save-confirm h3 { color:#e46c81; margin:0 0 14px; font-size:22px; }
+.mf-save-confirm p { color:#d2b9c0; font-size:14px; line-height:1.7; }
+.mf-save-confirm-actions { display:flex; justify-content:center; gap:12px; margin-top:20px; }
+.mf-save-confirm-actions button { min-width:100px; padding:10px 16px; cursor:pointer; }
+.mf-save-confirm-cancel { background:#241b21; color:#e3d5da; border:1px solid #725460; }
+.mf-save-confirm-delete { background:#81243c; color:#fff; border:1px solid #d65773; }
+.mf-save-delete-error { color:#ff8fa2 !important; }
+
+/* FINAL: 3 visible slots, no collapse even when no saves exist */
+.mf-save-overlay .mf-save-panel { box-sizing:border-box !important; }
+.mf-save-overlay .mf-save-panel .mf-save-list {
+ display:grid !important; grid-template-columns:minmax(0,1fr) !important;
+ grid-template-rows:repeat(3,minmax(72px,1fr)) !important;
+ flex:1 1 auto !important; min-height:240px !important;
+ height:auto !important; gap:12px !important; visibility:visible !important;
+ opacity:1 !important; overflow:hidden !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-list .mf-save-slot-row {
+ display:flex !important; height:100% !important; min-height:72px !important;
+ flex:1 1 auto !important; visibility:visible !important; opacity:1 !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-list .mf-save-slot-row .mf-save-slot-main {
+ display:flex !important; height:100% !important; min-height:72px !important;
+ flex:1 1 auto !important; opacity:1 !important; visibility:visible !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-list .mf-save-slot-row.empty .mf-save-slot-main {
+ opacity:.7 !important; color:#d7b8c0 !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-list .mf-save-trash {
+ display:grid !important; flex:0 0 56px !important; height:100% !important;
+ visibility:visible !important;
+}
+/* MEMORY FOREST — standalone save dialog, 3 visible slots */
+.mf-save-overlay, .mf-title > .mf-save-overlay {
+ position:absolute!important; inset:0!important; width:100%!important; height:100%!important;
+ display:flex!important; align-items:center!important; justify-content:center!important;
+ background:rgba(0,0,0,.88)!important; z-index:99999!important;
+ margin:0!important; padding:0!important; overflow:hidden!important; box-sizing:border-box!important;
+}
+.mf-save-overlay *, .mf-save-overlay *::before, .mf-save-overlay *::after {box-sizing:border-box!important;}
+.mf-save-overlay .mf-save-panel, .mf-title .mf-save-overlay > .mf-save-panel {
+ position:relative!important; display:flex!important; flex-direction:column!important;
+ width:88%!important; height:88%!important; min-width:0!important; min-height:0!important;
+ max-width:1080px!important; max-height:840px!important; margin:0!important;
+ padding:18px 24px!important; overflow:hidden!important; transform:none!important;
+ background:linear-gradient(145deg,#1a0b12,#050406 78%)!important;
+ border:2px solid #96364b!important; border-radius:8px!important;
+ box-shadow:0 20px 80px #000,0 0 35px #7b173333!important;
+ color:#eee0e3!important; font-family:'Noto Serif KR',serif!important;
+}
+.mf-save-header {flex:0 0 auto!important;text-align:center!important;margin:0!important;padding:0!important;}
+.mf-save-subtitle {margin:0 0 3px!important;font-size:11px!important;letter-spacing:2px!important;color:#b76b7d!important;}
+.mf-save-overlay .mf-save-header h2 {margin:0!important;padding:0!important;font-size:29px!important;line-height:1.25!important;color:#e06b81!important;letter-spacing:3px!important;}
+.mf-save-description {margin:4px 0 0!important;font-size:12px!important;color:#b9a2aa!important;}
+.mf-save-divider {flex:0 0 1px!important;width:100%!important;margin:12px 0!important;background:#813448!important;}
+.mf-save-overlay .mf-save-list {display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;gap:12px!important;flex:1 1 auto!important;width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;}
+.mf-save-overlay .mf-save-slot-row {display:flex!important;align-items:stretch!important;gap:12px!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;overflow:visible!important;}
+.mf-save-overlay .mf-save-slot-main {display:flex!important;align-items:center!important;gap:16px!important;flex:1 1 auto!important;width:auto!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;padding:12px 18px!important;border:1px solid #703345!important;border-left:4px solid #ad425b!important;border-radius:5px!important;background:linear-gradient(105deg,#30121e,#110b10)!important;color:#f3e5e8!important;text-align:left!important;overflow:hidden!important;cursor:pointer!important;opacity:1!important;}
+.mf-save-overlay .mf-save-slot-row.empty .mf-save-slot-main {opacity:.75!important;cursor:default!important;}
+.mf-save-overlay .mf-save-slot-row.selected .mf-save-slot-main {background:#4a192b!important;border-color:#e16a82!important;box-shadow:0 0 16px #b839573d!important;}
+.mf-save-slot-number {flex:0 0 95px!important;font-size:17px!important;font-weight:700!important;white-space:nowrap!important;color:#e08399!important;}
+.mf-save-slot-content {display:flex!important;flex:1 1 auto!important;flex-direction:column!important;justify-content:center!important;gap:7px!important;min-width:0!important;overflow:hidden!important;}
+.mf-save-slot-content strong {font-size:18px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:#f5e5ea!important;}
+.mf-save-slot-content small {font-size:12px!important;line-height:1.3!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:#bba0aa!important;}
+.mf-save-slot-mark {flex:0 0 auto!important;font-size:19px!important;color:#d9667e!important;}
+.mf-save-overlay .mf-save-trash {display:grid!important;place-items:center!important;flex:0 0 58px!important;width:58px!important;height:100%!important;min-height:0!important;margin:0!important;padding:0!important;background:#241018!important;color:#e2879b!important;border:1px solid #793448!important;border-radius:5px!important;cursor:pointer!important;}
+.mf-save-trash:disabled {opacity:.35!important;cursor:not-allowed!important;}
+.mf-save-trash:hover:not(:disabled) {background:#743047!important;color:white!important;}
+.mf-save-hint {flex:0 0 auto!important;margin:9px 0!important;text-align:center!important;font-size:12px!important;color:#c09da9!important;}
+.mf-save-footer {display:flex!important;justify-content:center!important;gap:14px!important;flex:0 0 auto!important;margin:0!important;}
+.mf-save-footer button {min-width:135px!important;min-height:40px!important;margin:0!important;padding:9px 20px!important;font-size:14px!important;border-radius:4px!important;cursor:pointer!important;}
+.mf-save-back {background:#1d1118!important;color:#eee!important;border:1px solid #684052!important;}
+.mf-save-load {background:#802b43!important;color:white!important;border:1px solid #bc5872!important;}
+.mf-save-load:disabled {opacity:.4!important;cursor:not-allowed!important;}
+.mf-save-bottom-text {flex:0 0 auto!important;margin:8px 0 0!important;text-align:center!important;font-size:9px!important;color:#88606c!important;letter-spacing:1px!important;}
+.mf-save-confirm-overlay {position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#000d!important;z-index:5!important;}
+.mf-save-confirm {width:min(90%,450px)!important;padding:30px!important;background:#180b11!important;border:1px solid #a33e56!important;text-align:center!important;color:#f3dce2!important;}
+.mf-save-confirm h3 {font-size:21px!important;color:#e5778d!important;}
+.mf-save-confirm p {font-size:14px!important;line-height:1.6!important;}
+.mf-save-delete-error {color:#ff8ca0!important;}
+.mf-save-confirm-actions {display:flex!important;justify-content:center!important;gap:14px!important;margin-top:20px!important;}
+.mf-save-confirm-actions button {padding:10px 24px!important;border:1px solid #9d5265!important;background:#331622!important;color:white!important;cursor:pointer!important;}
+.mf-save-confirm-delete {background:#8b233d!important;}
+.mf-save-overlay button:focus-visible {outline:2px solid #ff8aa1!important;outline-offset:2px!important;}
+
+/* ===== 화면 잘림 방지: 저장 메뉴에만 적용 ===== */
+.mf-save-overlay,
+.mf-title > .mf-save-overlay {
+  container-type: size;
+}
+.mf-save-overlay .mf-save-panel,
+.mf-title .mf-save-overlay > .mf-save-panel {
+  width: min(88%, 1080px) !important;
+  height: min(94%, 840px) !important;
+  max-height: 94% !important;
+  padding: clamp(4px, 2cqh, 18px) clamp(8px, 2.5cqw, 24px) !important;
+  gap: 0 !important;
+  box-sizing: border-box !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-header h2 {
+  font-size: clamp(14px, 5cqh, 29px) !important;
+  line-height: 1.15 !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-subtitle,
+.mf-save-overlay .mf-save-panel .mf-save-description,
+.mf-save-overlay .mf-save-panel .mf-save-hint,
+.mf-save-overlay .mf-save-panel .mf-save-bottom-text {
+  font-size: clamp(7px, 2.3cqh, 12px) !important;
+  line-height: 1.2 !important;
+  margin: clamp(2px, .65cqh, 6px) 0 !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-divider {
+  margin: clamp(3px, 1.3cqh, 12px) 0 !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-list {
+  grid-template-rows: repeat(3, minmax(0, 1fr)) !important;
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  gap: clamp(3px, 1.3cqh, 12px) !important;
+  overflow: hidden !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-list .mf-save-slot-row,
+.mf-save-overlay .mf-save-panel .mf-save-list .mf-save-slot-row .mf-save-slot-main,
+.mf-save-overlay .mf-save-panel .mf-save-list .mf-game-save-slot {
+  min-height: 0 !important;
+  height: 100% !important;
+  gap: clamp(4px, 1.2cqw, 16px) !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-list .mf-save-slot-main,
+.mf-save-overlay .mf-save-panel .mf-save-list .mf-game-save-slot {
+  padding: clamp(2px, .8cqh, 10px) clamp(4px, 1.4cqw, 18px) !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-slot-number {
+  flex: 0 0 auto !important;
+  font-size: clamp(8px, 3cqh, 17px) !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-slot-content {
+  gap: clamp(1px, .6cqh, 7px) !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-slot-content strong {
+  font-size: clamp(9px, 3cqh, 18px) !important;
+  line-height: 1.15 !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-slot-content small {
+  font-size: clamp(7px, 2.2cqh, 12px) !important;
+  line-height: 1.15 !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-list .mf-save-trash {
+  flex: 0 0 clamp(24px, 6cqw, 56px) !important;
+  width: clamp(24px, 6cqw, 56px) !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-footer button {
+  min-height: 0 !important;
+  min-width: min(32%, 135px) !important;
+  padding: clamp(3px, 1cqh, 9px) 12px !important;
+  font-size: clamp(9px, 2.5cqh, 14px) !important;
+}
+.mf-save-overlay .mf-save-panel .mf-game-resume,
+.mf-save-overlay .mf-save-panel .mf-game-pause-label {
+  flex: 0 0 auto !important;
+  margin: clamp(2px, .6cqh, 6px) 0 !important;
+  padding-block: clamp(2px, .7cqh, 7px) !important;
+  font-size: clamp(10px, 2.5cqh, 16px) !important;
+}
+.mf-save-overlay .mf-save-panel .mf-save-confirm {
+  box-sizing: border-box !important;
+  max-height: 94% !important;
+  padding: clamp(6px, 3cqh, 30px) !important;
+}
